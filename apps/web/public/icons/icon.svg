@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#c8f04a"/>
+  <!-- Border (neobrutalist) -->
+  <rect x="16" y="16" width="480" height="480" fill="none" stroke="#0a0a0a" stroke-width="20"/>
+  <!-- Leaf shape -->
+  <path d="M256 96 C256 96 160 140 160 240 C160 300 200 340 256 356 C312 340 352 300 352 240 C352 140 256 96 256 96 Z" fill="#0a0a0a"/>
+  <!-- Stem -->
+  <line x1="256" y1="356" x2="256" y2="420" stroke="#0a0a0a" stroke-width="18" stroke-linecap="round"/>
+  <!-- Leaf vein -->
+  <line x1="256" y1="140" x2="256" y2="340" stroke="#c8f04a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="256" y1="200" x2="210" y2="250" stroke="#c8f04a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="256" y1="200" x2="302" y2="250" stroke="#c8f04a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="256" y1="260" x2="220" y2="295" stroke="#c8f04a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="256" y1="260" x2="292" y2="295" stroke="#c8f04a" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -32,3 +32,6 @@ Thumbs.db
 
 # Type generation artifacts
 *.tsbuildinfo
+
+# Claude Code memory (AI assistant metadata)
+memory/

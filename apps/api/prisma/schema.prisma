@@ -39,6 +39,19 @@ enum MaterialQuantityUnit {
 
 // ─── Models ───────────────────────────────────────────────────────────────────
 
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sites Site[]
+
+  @@map("users")
+}
+
 model Site {
   id                       String   @id @default(cuid())
   name                     String
@@ -50,6 +63,10 @@ model Site {
   employeeCount            Int
   createdAt                DateTime @default(now())
   updatedAt                DateTime @updatedAt
+
+  // nullable to preserve backward compat with Palier 1 sites
+  userId  String?
+  user    User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   materials            SiteMaterial[]
   calculationHistory   CalculationHistory[]

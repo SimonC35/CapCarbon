@@ -4,9 +4,15 @@ import type {
   SiteDto,
   SiteListItemDto,
   CalculationResultDto,
+  LoginDto,
+  RegisterDto,
+  TokenResponseDto,
+  AuthUserDto,
+  DashboardSummaryDto,
 } from '@carbonsite/types';
+import { getToken } from './auth';
 
-const BASE_URL = import.meta.env['VITE_API_BASE_URL'] as string ?? 'http://localhost:3001';
+const BASE_URL = (import.meta.env['VITE_API_BASE_URL'] as string | undefined) ?? 'http://localhost:3001';
 
 class ApiError extends Error {
   constructor(
@@ -19,15 +25,30 @@ class ApiError extends Error {
   }
 }
 
+function authHeaders(): HeadersInit {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...init?.headers },
+    headers: {
+      'Content-Type': 'application/json',
+      ...authHeaders(),
+      ...init?.headers,
+    },
     ...init,
   });
+
+  // 204 No Content
+  if (response.status === 204) return undefined as T;
 
   const json = (await response.json()) as ApiResponse<T>;
 
   if (!json.success) {
+    if (json.error.code === 'UNAUTHORIZED') {
+      window.dispatchEvent(new Event('auth:unauthorized'));
+    }
     throw new ApiError(json.error.code, json.error.message, json.error.details);
   }
 
@@ -42,6 +63,20 @@ export type SiteDetailResult = {
 };
 
 export const apiClient = {
+  auth: {
+    login: (body: LoginDto): Promise<TokenResponseDto> =>
+      request('/auth/login', { method: 'POST', body: JSON.stringify(body) }),
+
+    register: (body: RegisterDto): Promise<TokenResponseDto> =>
+      request('/auth/register', { method: 'POST', body: JSON.stringify(body) }),
+
+    me: (): Promise<AuthUserDto> => request('/auth/me'),
+  },
+
+  dashboard: {
+    getSummary: (): Promise<DashboardSummaryDto> => request('/dashboard/summary'),
+  },
+
   sites: {
     create: (body: CreateSiteDto): Promise<CreateSiteResult> =>
       request('/sites', { method: 'POST', body: JSON.stringify(body) }),

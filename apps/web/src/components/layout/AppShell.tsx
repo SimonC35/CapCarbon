@@ -1,7 +1,9 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
 
 export function AppShell() {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   return (
     <div className="min-h-screen flex flex-col bg-chalk">
@@ -16,19 +18,39 @@ export function AppShell() {
           </button>
           <nav className="hidden sm:flex items-center gap-4 text-sm font-display font-bold">
             <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                isActive ? 'text-lime' : 'text-chalk/70 hover:text-chalk transition-colors'
+              }
+            >
+              Dashboard
+            </NavLink>
+            <NavLink
               to="/sites"
               className={({ isActive }) =>
                 isActive ? 'text-lime' : 'text-chalk/70 hover:text-chalk transition-colors'
               }
             >
-              My Sites
+              Sites
             </NavLink>
             <button
               onClick={() => navigate('/sites/new')}
               className="btn-lime text-sm py-1.5 px-4"
             >
-              + New Site
+              + New
             </button>
+            {user && (
+              <div className="flex items-center gap-2 border-l-2 border-chalk/20 pl-4">
+                <span className="text-chalk/60 text-xs font-body">{user.name}</span>
+                <button
+                  onClick={logout}
+                  className="text-xs text-chalk/40 hover:text-coral transition-colors font-display"
+                >
+                  Sign out
+                </button>
+              </div>
+            )}
           </nav>
         </div>
       </header>
@@ -39,7 +61,7 @@ export function AppShell() {
       </main>
 
       {/* Mobile bottom nav */}
-      <nav className="sm:hidden sticky bottom-0 bg-ink border-t-3 border-ink flex">
+      <nav className="sm:hidden sticky bottom-0 bg-ink border-t-3 border-ink flex" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <NavLink
           to="/"
           end
@@ -49,8 +71,8 @@ export function AppShell() {
             }`
           }
         >
-          <span className="text-lg leading-none">⌂</span>
-          Home
+          <span className="text-lg leading-none">⊞</span>
+          Dash
         </NavLink>
         <NavLink
           to="/sites"
@@ -74,6 +96,13 @@ export function AppShell() {
           <span className="text-lg leading-none">＋</span>
           New
         </NavLink>
+        <button
+          onClick={logout}
+          className="flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 text-chalk/60 hover:text-coral transition-colors"
+        >
+          <span className="text-lg leading-none">⏻</span>
+          Sign out
+        </button>
       </nav>
     </div>
   );

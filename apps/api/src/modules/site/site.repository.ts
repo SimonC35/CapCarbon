@@ -31,7 +31,7 @@ function siteToDto(site: SiteWithMaterials): SiteDto {
   };
 }
 
-export async function createSite(input: CreateSiteInput): Promise<SiteDto> {
+export async function createSite(input: CreateSiteInput, userId: string): Promise<SiteDto> {
   const site = await prisma.site.create({
     data: {
       name: input.name,
@@ -41,6 +41,7 @@ export async function createSite(input: CreateSiteInput): Promise<SiteDto> {
       annualEnergyConsumption: input.annualEnergyConsumption,
       energyUnit: input.energyUnit,
       employeeCount: input.employeeCount,
+      userId,
       materials: {
         create: input.materials.map((m) => ({
           materialType: m.materialType,
@@ -54,16 +55,17 @@ export async function createSite(input: CreateSiteInput): Promise<SiteDto> {
   return siteToDto(site);
 }
 
-export async function findAllSites(): Promise<SiteWithMaterials[]> {
+export async function findAllSites(userId: string): Promise<SiteWithMaterials[]> {
   return prisma.site.findMany({
+    where: { userId },
     include: { materials: true },
     orderBy: { createdAt: 'desc' },
   });
 }
 
-export async function findSiteById(id: string): Promise<SiteDto | null> {
-  const site = await prisma.site.findUnique({
-    where: { id },
+export async function findSiteById(id: string, userId: string): Promise<SiteDto | null> {
+  const site = await prisma.site.findFirst({
+    where: { id, userId },
     include: { materials: true },
   });
   return site ? siteToDto(site) : null;

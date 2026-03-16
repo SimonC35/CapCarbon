@@ -21,3 +21,16 @@ export type {
   ApiResponse,
   HealthDto,
 } from './api.types.js';
+
+export type {
+  LoginDto,
+  RegisterDto,
+  AuthUserDto,
+  TokenResponseDto,
+} from './auth.types.js';
+
+export type {
+  DashboardKpiDto,
+  DashboardSiteItemDto,
+  DashboardSummaryDto,
+} from './dashboard.types.js';
