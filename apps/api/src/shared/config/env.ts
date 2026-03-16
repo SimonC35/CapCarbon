@@ -1,4 +1,9 @@
-import 'dotenv/config';
+import { config } from 'dotenv';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+// Load from monorepo root .env (5 levels up: config/ → shared/ → src/ → api/ → apps/ → root)
+config({ path: resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../.env') });
 
 function requireEnv(key: string): string {
   const value = process.env[key];
