@@ -1,0 +1,27 @@
+{
+  "name": "carbonsite",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Carbon footprint estimator for physical sites",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @carbonsite/api dev\" \"pnpm --filter @carbonsite/web dev\"",
+    "build": "pnpm --filter @carbonsite/types build && pnpm --filter @carbonsite/api build && pnpm --filter @carbonsite/web build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @carbonsite/api db:generate",
+    "db:migrate": "pnpm --filter @carbonsite/api db:migrate",
+    "db:studio": "pnpm --filter @carbonsite/api db:studio"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.3.3",
+    "eslint": "^9.9.0",
+    "@typescript-eslint/eslint-plugin": "^8.3.0",
+    "@typescript-eslint/parser": "^8.3.0",
+    "typescript": "^5.5.4"
+  }
+}

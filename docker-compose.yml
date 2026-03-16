@@ -1,0 +1,24 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: carbonsite_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-carbonsite}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-carbonsite_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-carbonsite}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - carbonsite_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-carbonsite}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  carbonsite_postgres_data:
+    driver: local

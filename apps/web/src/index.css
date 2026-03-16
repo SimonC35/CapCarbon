@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-chalk text-ink min-h-screen;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Neobrutalist card — thick border + hard shadow */
+  .card {
+    @apply bg-white border-2 border-ink rounded-none shadow-brutal;
+  }
+
+  .card-lime {
+    @apply bg-lime border-2 border-ink rounded-none shadow-brutal;
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply bg-ink text-chalk font-display font-bold px-6 py-3 border-2 border-ink
+           shadow-brutal active:shadow-none active:translate-x-1 active:translate-y-1
+           transition-all duration-100 cursor-pointer select-none;
+  }
+
+  .btn-secondary {
+    @apply bg-chalk text-ink font-display font-bold px-6 py-3 border-2 border-ink
+           shadow-brutal active:shadow-none active:translate-x-1 active:translate-y-1
+           transition-all duration-100 cursor-pointer select-none;
+  }
+
+  .btn-lime {
+    @apply bg-lime text-ink font-display font-bold px-6 py-3 border-2 border-ink
+           shadow-brutal active:shadow-none active:translate-x-1 active:translate-y-1
+           transition-all duration-100 cursor-pointer select-none;
+  }
+
+  .btn-coral {
+    @apply bg-coral text-chalk font-display font-bold px-6 py-3 border-2 border-ink
+           shadow-brutal active:shadow-none active:translate-x-1 active:translate-y-1
+           transition-all duration-100 cursor-pointer select-none;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full bg-white border-2 border-ink px-4 py-3 font-body text-ink
+           placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-lime
+           focus:ring-offset-0 rounded-none;
+  }
+
+  .label {
+    @apply block font-display font-bold text-sm mb-1 text-ink;
+  }
+
+  /* Stat / metric card */
+  .metric-card {
+    @apply card p-5 flex flex-col gap-1;
+  }
+
+  .metric-value {
+    @apply font-display font-bold text-3xl leading-none;
+  }
+
+  .metric-label {
+    @apply font-body text-sm text-ink/60 uppercase tracking-wide;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-block font-display font-bold text-xs px-2 py-0.5
+           border-2 border-ink uppercase tracking-wide;
+  }
+}
