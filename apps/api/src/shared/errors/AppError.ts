@@ -7,7 +7,7 @@ export type AppErrorCode =
 export class AppError extends Error {
   public readonly code: AppErrorCode;
   public readonly statusCode: number;
-  public readonly details?: Record<string, string[]>;
+  public readonly details?: Record<string, string[]> | undefined;
 
   constructor(
     code: AppErrorCode,

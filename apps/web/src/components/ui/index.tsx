@@ -47,8 +47,8 @@ export function Button({
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
-  error?: string;
-  hint?: string;
+  error?: string | undefined;
+  hint?: string | undefined;
 }
 
 export function Input({ label, error, hint, id, ...props }: InputProps) {
@@ -80,7 +80,7 @@ interface SelectOption {
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label: string;
   options: SelectOption[];
-  error?: string;
+  error?: string | undefined;
 }
 
 export function Select({ label, options, error, id, ...props }: SelectProps) {
