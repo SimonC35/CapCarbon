@@ -14,12 +14,13 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: 'auto',
-        includeAssets: ['icons/*.png', 'icons/*.svg', 'icons/*.ico'],
+        includeAssets: ['icons/*.png', 'icons/*.svg', 'icons/*.ico', 'screenshots/*.svg'],
         devOptions: {
           enabled: true,
           type: 'module',
         },
         manifest: {
+          id: '/',
           name: 'CarbonSite',
           short_name: 'CarbonSite',
           description: 'Estimate the carbon footprint of any physical site',
@@ -33,7 +34,21 @@ export default defineConfig(({ mode }) => {
             { src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
             { src: '/icons/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
             { src: '/icons/maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-            { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml' },
+          ],
+          screenshots: [
+            {
+              src: '/screenshots/mobile.svg',
+              sizes: '390x844',
+              type: 'image/svg+xml',
+              label: 'Dashboard — mobile',
+            },
+            {
+              src: '/screenshots/desktop.svg',
+              sizes: '1280x800',
+              type: 'image/svg+xml',
+              form_factor: 'wide',
+              label: 'Dashboard — desktop',
+            },
           ],
         },
         workbox: {
@@ -54,6 +69,7 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       port: 5173,
+      host: true, // écoute sur 0.0.0.0 → accessible depuis le réseau local
     },
   };
 });

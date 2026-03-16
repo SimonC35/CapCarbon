@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+  <!-- Background -->
+  <rect width="390" height="844" fill="#f5f0e8"/>
+
+  <!-- Header bar -->
+  <rect width="390" height="56" fill="#0a0a0a"/>
+  <text x="20" y="36" font-family="sans-serif" font-weight="900" font-size="18" fill="#c8f04a">🌿 CarbonSite</text>
+
+  <!-- Page content padding -->
+  <!-- Welcome -->
+  <text x="20" y="96" font-family="sans-serif" font-size="11" fill="#0a0a0a88">WELCOME BACK</text>
+  <text x="20" y="118" font-family="sans-serif" font-weight="900" font-size="24" fill="#0a0a0a">Demo User</text>
+
+  <!-- KPI hero card -->
+  <rect x="20" y="136" width="350" height="88" fill="#c8f04a" stroke="#0a0a0a" stroke-width="2.5"/>
+  <rect x="24" y="140" width="346" height="84" fill="none" stroke="#0a0a0a" stroke-width="0"/>
+  <!-- shadow -->
+  <rect x="24" y="140" width="350" height="88" fill="#0a0a0a" opacity="0.08"/>
+  <text x="32" y="162" font-family="sans-serif" font-size="10" font-weight="700" fill="#0a0a0a88" letter-spacing="1">TOTAL CO₂ (ALL SITES)</text>
+  <text x="32" y="198" font-family="sans-serif" font-weight="900" font-size="38" fill="#0a0a0a">142.3 t</text>
+  <text x="32" y="216" font-family="sans-serif" font-size="11" fill="#0a0a0a88">kg CO₂e</text>
+
+  <!-- 2 metric cards -->
+  <rect x="20" y="240" width="166" height="76" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="4" y="244" width="166" height="76" fill="#0a0a0a" opacity="0.07"/>
+  <rect x="20" y="240" width="5" height="76" fill="#ff6b4a"/>
+  <text x="34" y="263" font-family="sans-serif" font-size="9" font-weight="700" fill="#0a0a0a88">CONSTRUCTION</text>
+  <text x="34" y="295" font-family="sans-serif" font-weight="900" font-size="22" fill="#0a0a0a">98.1 t</text>
+  <text x="34" y="310" font-family="sans-serif" font-size="9" fill="#0a0a0a88">kg CO₂e</text>
+
+  <rect x="204" y="240" width="166" height="76" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="204" y="240" width="5" height="76" fill="#4af0ff"/>
+  <text x="218" y="263" font-family="sans-serif" font-size="9" font-weight="700" fill="#0a0a0a88">OPERATIONS</text>
+  <text x="218" y="295" font-family="sans-serif" font-weight="900" font-size="22" fill="#0a0a0a">44.2 t</text>
+  <text x="218" y="310" font-family="sans-serif" font-size="9" fill="#0a0a0a88">kg CO₂e</text>
+
+  <!-- New site button -->
+  <rect x="20" y="334" width="350" height="52" fill="#c8f04a" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="195" y="366" font-family="sans-serif" font-weight="900" font-size="15" fill="#0a0a0a" text-anchor="middle">+ New site</text>
+
+  <!-- Recent sites section -->
+  <text x="20" y="414" font-family="sans-serif" font-weight="900" font-size="16" fill="#0a0a0a">Recent sites</text>
+
+  <!-- Site card 1 -->
+  <rect x="20" y="428" width="350" height="64" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="34" y="453" font-family="sans-serif" font-weight="800" font-size="14" fill="#0a0a0a">HQ Paris 8e</text>
+  <text x="34" y="470" font-family="sans-serif" font-size="11" fill="#0a0a0a88">2 400 m² · 45 employees</text>
+  <text x="330" y="453" font-family="sans-serif" font-weight="800" font-size="14" fill="#0a0a0a" text-anchor="end">87.4 t</text>
+  <rect x="306" y="460" width="44" height="16" fill="#c8f04a" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="328" y="472" font-family="sans-serif" font-weight="700" font-size="8" fill="#0a0a0a" text-anchor="middle">CO₂e</text>
+
+  <!-- Site card 2 -->
+  <rect x="20" y="502" width="350" height="64" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="34" y="527" font-family="sans-serif" font-weight="800" font-size="14" fill="#0a0a0a">Entrepôt Lyon</text>
+  <text x="34" y="544" font-family="sans-serif" font-size="11" fill="#0a0a0a88">8 000 m² · 12 employees</text>
+  <text x="330" y="527" font-family="sans-serif" font-weight="800" font-size="14" fill="#0a0a0a" text-anchor="end">54.9 t</text>
+  <rect x="306" y="534" width="44" height="16" fill="#c8f04a" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="328" y="546" font-family="sans-serif" font-weight="700" font-size="8" fill="#0a0a0a" text-anchor="middle">CO₂e</text>
+
+  <!-- Bottom nav -->
+  <rect x="0" y="782" width="390" height="62" fill="#0a0a0a"/>
+  <rect x="0" y="782" width="390" height="3" fill="#0a0a0a"/>
+  <!-- Dashboard tab (active) -->
+  <text x="50" y="808" font-family="sans-serif" font-size="18" fill="#c8f04a" text-anchor="middle">⊞</text>
+  <text x="50" y="826" font-family="sans-serif" font-weight="700" font-size="11" fill="#c8f04a" text-anchor="middle">Dashboard</text>
+  <!-- Sites tab -->
+  <text x="162" y="808" font-family="sans-serif" font-size="18" fill="#f5f0e888" text-anchor="middle">◫</text>
+  <text x="162" y="826" font-family="sans-serif" font-weight="700" font-size="11" fill="#f5f0e888" text-anchor="middle">Sites</text>
+  <!-- New tab -->
+  <text x="262" y="808" font-family="sans-serif" font-size="18" fill="#f5f0e888" text-anchor="middle">＋</text>
+  <text x="262" y="826" font-family="sans-serif" font-weight="700" font-size="11" fill="#f5f0e888" text-anchor="middle">New</text>
+  <!-- Sign out -->
+  <text x="350" y="808" font-family="sans-serif" font-size="18" fill="#f5f0e888" text-anchor="middle">⏻</text>
+  <text x="350" y="826" font-family="sans-serif" font-weight="700" font-size="11" fill="#f5f0e888" text-anchor="middle">Sign out</text>
+</svg>
