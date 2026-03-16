@@ -30,6 +30,8 @@ services:
       API_PORT: 3001
       DATABASE_URL: postgresql://${POSTGRES_USER:-carbonsite}:${POSTGRES_PASSWORD:-carbonsite_dev}@postgres:5432/${POSTGRES_DB:-carbonsite}
       CORS_ORIGINS: http://localhost
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
     ports:
       - '${API_PORT:-3001}:3001'
     depends_on:

@@ -4,15 +4,19 @@ import { env } from './shared/config/env.js';
 import { requestLogger } from './shared/middleware/request-logger.js';
 import { errorHandler } from './shared/errors/error-handler.js';
 import { validateBody } from './shared/middleware/validate.js';
+import { requireAuth } from './shared/middleware/auth.middleware.js';
 import { createSiteSchema, updateSiteSchema } from './modules/site/site.schema.js';
+import { loginSchema, registerSchema } from './modules/auth/auth.schema.js';
 import * as siteController from './modules/site/site.controller.js';
+import * as authController from './modules/auth/auth.controller.js';
+import * as dashboardController from './modules/dashboard/dashboard.controller.js';
 import type { HealthDto, ApiSuccessResponse } from '@carbonsite/types';
 
 export function createApp(): express.Application {
   const app = express();
 
   // ── Core middleware ────────────────────────────────────────────────────────
-  app.use(cors({ origin: env.corsOrigins, credentials: false }));
+  app.use(cors({ origin: env.corsOrigins, credentials: true }));
   app.use(express.json());
   app.use(requestLogger);
 
@@ -23,21 +27,29 @@ export function createApp(): express.Application {
       data: {
         status: 'ok',
         timestamp: new Date().toISOString(),
-        version: '1.0.0',
+        version: '2.0.0',
       },
     };
     res.json(body);
   });
 
-  // ── Sites ──────────────────────────────────────────────────────────────────
-  app.post('/sites', validateBody(createSiteSchema), siteController.handleCreateSite);
-  app.get('/sites', siteController.handleListSites);
-  app.get('/sites/:id', siteController.handleGetSite);
-  app.put('/sites/:id', validateBody(updateSiteSchema), siteController.handleUpdateSite);
-  app.delete('/sites/:id', siteController.handleDeleteSite);
+  // ── Auth (public) ──────────────────────────────────────────────────────────
+  app.post('/auth/register', validateBody(registerSchema), authController.handleRegister);
+  app.post('/auth/login', validateBody(loginSchema), authController.handleLogin);
+  app.get('/auth/me', requireAuth, authController.handleGetMe);
 
-  // ── Calculations ───────────────────────────────────────────────────────────
-  app.post('/sites/:id/calculate', siteController.handleRecalculate);
+  // ── Dashboard (protected) ──────────────────────────────────────────────────
+  app.get('/dashboard/summary', requireAuth, dashboardController.handleGetSummary);
+
+  // ── Sites (protected) ──────────────────────────────────────────────────────
+  app.post('/sites', requireAuth, validateBody(createSiteSchema), siteController.handleCreateSite);
+  app.get('/sites', requireAuth, siteController.handleListSites);
+  app.get('/sites/:id', requireAuth, siteController.handleGetSite);
+  app.put('/sites/:id', requireAuth, validateBody(updateSiteSchema), siteController.handleUpdateSite);
+  app.delete('/sites/:id', requireAuth, siteController.handleDeleteSite);
+
+  // ── Calculations (protected) ───────────────────────────────────────────────
+  app.post('/sites/:id/calculate', requireAuth, siteController.handleRecalculate);
 
   // ── 404 catch-all ─────────────────────────────────────────────────────────
   app.use((_req, res) => {

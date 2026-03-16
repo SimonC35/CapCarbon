@@ -9,6 +9,8 @@ import {
   Badge,
   Button,
 } from '../components/ui/index.tsx';
+import { HistoryLineChart } from '../components/charts/HistoryLineChart';
+import { EmissionsDonutChart } from '../components/charts/EmissionsDonutChart';
 import { apiClient, ApiError } from '../lib/api-client.ts';
 import { formatCo2, formatDate } from '../lib/format.ts';
 import type { CalculationResultDto } from '@carbonsite/types';
@@ -112,6 +114,9 @@ export function SiteDetailPage() {
         )}
       </Card>
 
+      {/* CO2 trend chart */}
+      <HistoryLineChart history={history} />
+
       {/* Calculation history */}
       {history.length > 1 && (
         <Card>
@@ -194,6 +199,15 @@ function ResultSection({
         operation={calculation.operationCo2Kg}
         total={calculation.totalCo2Kg}
       />
+
+      {/* Donut chart */}
+      <div className="card p-4">
+        <p className="font-display font-bold text-sm mb-1">Construction vs Operations</p>
+        <EmissionsDonutChart
+          constructionCo2Kg={calculation.constructionCo2Kg}
+          operationCo2Kg={calculation.operationCo2Kg}
+        />
+      </div>
     </div>
   );
 }

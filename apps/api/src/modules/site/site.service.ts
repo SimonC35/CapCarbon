@@ -7,8 +7,9 @@ import type { CreateSiteInput, UpdateSiteInput } from './site.schema.js';
 
 export async function createSiteWithCalculation(
   input: CreateSiteInput,
+  userId: string,
 ): Promise<{ site: SiteDto; calculation: CalculationResultDto }> {
-  const site = await siteRepository.createSite(input);
+  const site = await siteRepository.createSite(input, userId);
 
   const breakdown = calculateSiteFootprint({
     areaSqm: site.areaSqm,
@@ -24,8 +25,8 @@ export async function createSiteWithCalculation(
   return { site, calculation };
 }
 
-export async function listSites(): Promise<SiteListItemDto[]> {
-  const sites = await siteRepository.findAllSites();
+export async function listSites(userId: string): Promise<SiteListItemDto[]> {
+  const sites = await siteRepository.findAllSites(userId);
 
   const listItems = await Promise.all(
     sites.map(async (site) => {
@@ -46,12 +47,15 @@ export async function listSites(): Promise<SiteListItemDto[]> {
   return listItems;
 }
 
-export async function getSiteDetail(id: string): Promise<{
+export async function getSiteDetail(
+  id: string,
+  userId: string,
+): Promise<{
   site: SiteDto;
   latestCalculation: CalculationResultDto | null;
   history: CalculationResultDto[];
 }> {
-  const site = await siteRepository.findSiteById(id);
+  const site = await siteRepository.findSiteById(id, userId);
   if (!site) throw AppError.notFound('Site', id);
 
   const [latestCalculation, history] = await Promise.all([
@@ -62,8 +66,11 @@ export async function getSiteDetail(id: string): Promise<{
   return { site, latestCalculation, history };
 }
 
-export async function recalculateSite(id: string): Promise<CalculationResultDto> {
-  const site = await siteRepository.findSiteById(id);
+export async function recalculateSite(
+  id: string,
+  userId: string,
+): Promise<CalculationResultDto> {
+  const site = await siteRepository.findSiteById(id, userId);
   if (!site) throw AppError.notFound('Site', id);
 
   const breakdown = calculateSiteFootprint({
@@ -81,8 +88,9 @@ export async function recalculateSite(id: string): Promise<CalculationResultDto>
 export async function updateSiteAndRecalculate(
   id: string,
   input: UpdateSiteInput,
+  userId: string,
 ): Promise<{ site: SiteDto; calculation: CalculationResultDto }> {
-  const existing = await siteRepository.findSiteById(id);
+  const existing = await siteRepository.findSiteById(id, userId);
   if (!existing) throw AppError.notFound('Site', id);
 
   const site = await siteRepository.updateSite(id, input);
@@ -101,8 +109,8 @@ export async function updateSiteAndRecalculate(
   return { site, calculation };
 }
 
-export async function removeSite(id: string): Promise<void> {
-  const existing = await siteRepository.findSiteById(id);
+export async function removeSite(id: string, userId: string): Promise<void> {
+  const existing = await siteRepository.findSiteById(id, userId);
   if (!existing) throw AppError.notFound('Site', id);
   await siteRepository.deleteSite(id);
 }

@@ -19,4 +19,6 @@ export const env = {
   corsOrigins: optionalEnv('CORS_ORIGINS', 'http://localhost:5173')
     .split(',')
     .map((origin) => origin.trim()),
+  jwtSecret: requireEnv('JWT_SECRET'),
+  jwtExpiresIn: optionalEnv('JWT_EXPIRES_IN', '7d'),
 } as const;

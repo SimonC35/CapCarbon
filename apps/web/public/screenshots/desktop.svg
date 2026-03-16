@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <!-- Background -->
+  <rect width="1280" height="800" fill="#f5f0e8"/>
+
+  <!-- Top header -->
+  <rect width="1280" height="56" fill="#0a0a0a"/>
+  <text x="24" y="36" font-family="sans-serif" font-weight="900" font-size="18" fill="#c8f04a">🌿 CarbonSite</text>
+  <!-- Nav links -->
+  <text x="540" y="36" font-family="sans-serif" font-weight="700" font-size="14" fill="#c8f04a">Dashboard</text>
+  <text x="628" y="36" font-family="sans-serif" font-weight="700" font-size="14" fill="#f5f0e888">Sites</text>
+  <rect x="690" y="18" width="80" height="32" fill="#c8f04a" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="730" y="38" font-family="sans-serif" font-weight="900" font-size="13" fill="#0a0a0a" text-anchor="middle">+ New</text>
+  <text x="820" y="36" font-family="sans-serif" font-size="12" fill="#f5f0e888">Demo User</text>
+  <text x="900" y="36" font-family="sans-serif" font-weight="700" font-size="12" fill="#f5f0e844">Sign out</text>
+
+  <!-- Main content area (max-w-2xl centered) -->
+  <!-- Page title -->
+  <text x="240" y="112" font-family="sans-serif" font-weight="900" font-size="30" fill="#0a0a0a">Dashboard</text>
+  <text x="240" y="134" font-family="sans-serif" font-size="13" fill="#0a0a0a88">Welcome back, Demo User</text>
+
+  <!-- KPI hero -->
+  <rect x="240" y="152" width="800" height="88" fill="#c8f04a" stroke="#0a0a0a" stroke-width="2.5"/>
+  <rect x="244" y="156" width="800" height="88" fill="#0a0a0a" opacity="0.06"/>
+  <text x="256" y="178" font-family="sans-serif" font-size="10" font-weight="700" fill="#0a0a0a88" letter-spacing="1">TOTAL CO₂ (ALL SITES)</text>
+  <text x="256" y="220" font-family="sans-serif" font-weight="900" font-size="40" fill="#0a0a0a">142.3 t</text>
+  <text x="256" y="234" font-family="sans-serif" font-size="11" fill="#0a0a0a88">kg CO₂e</text>
+
+  <!-- 4 metric cards -->
+  <rect x="240" y="256" width="186" height="80" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="240" y="256" width="5" height="80" fill="#ff6b4a"/>
+  <text x="254" y="279" font-family="sans-serif" font-size="9" font-weight="700" fill="#0a0a0a88">CONSTRUCTION</text>
+  <text x="254" y="314" font-family="sans-serif" font-weight="900" font-size="24" fill="#0a0a0a">98.1 t</text>
+
+  <rect x="438" y="256" width="186" height="80" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="438" y="256" width="5" height="80" fill="#4af0ff"/>
+  <text x="452" y="279" font-family="sans-serif" font-size="9" font-weight="700" fill="#0a0a0a88">OPERATIONS</text>
+  <text x="452" y="314" font-family="sans-serif" font-weight="900" font-size="24" fill="#0a0a0a">44.2 t</text>
+
+  <rect x="636" y="256" width="186" height="80" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="636" y="256" width="5" height="#c8f04a"/>
+  <rect x="636" y="256" width="5" height="80" fill="#c8f04a"/>
+  <text x="650" y="279" font-family="sans-serif" font-size="9" font-weight="700" fill="#0a0a0a88">SITES</text>
+  <text x="650" y="314" font-family="sans-serif" font-weight="900" font-size="24" fill="#0a0a0a">3</text>
+
+  <rect x="834" y="256" width="206" height="80" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="834" y="256" width="5" height="80" fill="#b06aff"/>
+  <text x="848" y="279" font-family="sans-serif" font-size="9" font-weight="700" fill="#0a0a0a88">AVG CO₂ / M²</text>
+  <text x="848" y="314" font-family="sans-serif" font-weight="900" font-size="24" fill="#0a0a0a">59.3</text>
+
+  <!-- Charts row -->
+  <rect x="240" y="352" width="388" height="220" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="256" y="374" font-family="sans-serif" font-weight="900" font-size="13" fill="#0a0a0a">Construction vs Operations</text>
+  <!-- Donut chart mockup -->
+  <circle cx="434" cy="466" r="72" fill="none" stroke="#ff6b4a" stroke-width="28" stroke-dasharray="286 226" stroke-dashoffset="0"/>
+  <circle cx="434" cy="466" r="72" fill="none" stroke="#4af0ff" stroke-width="28" stroke-dasharray="226 286" stroke-dashoffset="-286"/>
+  <circle cx="434" cy="466" r="44" fill="#f5f0e8"/>
+  <text x="434" y="460" font-family="sans-serif" font-weight="900" font-size="13" fill="#0a0a0a" text-anchor="middle">69%</text>
+  <text x="434" y="476" font-family="sans-serif" font-size="10" fill="#0a0a0a88" text-anchor="middle">construct.</text>
+  <!-- Legend -->
+  <rect x="256" y="538" width="12" height="12" fill="#ff6b4a" stroke="#0a0a0a" stroke-width="1"/>
+  <text x="274" y="549" font-family="sans-serif" font-weight="700" font-size="11" fill="#0a0a0a">Construction</text>
+  <rect x="360" y="538" width="12" height="12" fill="#4af0ff" stroke="#0a0a0a" stroke-width="1"/>
+  <text x="378" y="549" font-family="sans-serif" font-weight="700" font-size="11" fill="#0a0a0a">Operations</text>
+
+  <rect x="652" y="352" width="388" height="220" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="668" y="374" font-family="sans-serif" font-weight="900" font-size="13" fill="#0a0a0a">Top sites by CO₂</text>
+  <!-- Bar chart mockup -->
+  <rect x="668" y="540" width="200" height="16" fill="#c8f04a" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="874" y="553" font-family="sans-serif" font-size="10" fill="#0a0a0a88">  87.4 t</text>
+  <text x="668" y="535" font-family="sans-serif" font-size="10" fill="#0a0a0a88">HQ Paris 8e</text>
+  <rect x="668" y="506" width="130" height="16" fill="#c8f04a" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="804" y="519" font-family="sans-serif" font-size="10" fill="#0a0a0a88">  54.9 t</text>
+  <text x="668" y="501" font-family="sans-serif" font-size="10" fill="#0a0a0a88">Entrepôt Lyon</text>
+  <rect x="668" y="472" width="0" height="16" fill="#c8f04a" stroke="#0a0a0a" stroke-width="1.5"/>
+  <rect x="668" y="472" width="0" height="16" fill="none"/>
+  <!-- Bar 3 -->
+  <rect x="668" y="472" width="50" height="16" fill="#c8f04a" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="724" y="485" font-family="sans-serif" font-size="10" fill="#0a0a0a88">  21.0 t</text>
+  <text x="668" y="467" font-family="sans-serif" font-size="10" fill="#0a0a0a88">Bureau Bordeaux</text>
+
+  <!-- Recent sites -->
+  <text x="240" y="600" font-family="sans-serif" font-weight="900" font-size="16" fill="#0a0a0a">Recent sites</text>
+  <rect x="240" y="614" width="800" height="52" fill="#f5f0e8" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="256" y="638" font-family="sans-serif" font-weight="800" font-size="14" fill="#0a0a0a">HQ Paris 8e</text>
+  <text x="256" y="655" font-family="sans-serif" font-size="11" fill="#0a0a0a88">2 400 m² · 16 mars 2026</text>
+  <text x="1000" y="638" font-family="sans-serif" font-weight="800" font-size="14" fill="#0a0a0a" text-anchor="end">87.4 t</text>
+  <rect x="1006" y="628" width="26" height="16" fill="#c8f04a" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="1019" y="640" font-family="sans-serif" font-weight="700" font-size="7" fill="#0a0a0a" text-anchor="middle">kg</text>
+</svg>

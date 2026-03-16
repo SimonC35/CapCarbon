@@ -9,6 +9,8 @@
 
   body {
     @apply bg-chalk text-ink min-h-screen;
+    /* Extend chalk background into the iOS status bar area */
+    padding-top: env(safe-area-inset-top);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -19,7 +21,7 @@
 @layer components {
   /* Neobrutalist card — thick border + hard shadow */
   .card {
-    @apply bg-white border-2 border-ink rounded-none shadow-brutal;
+    @apply bg-chalk border-2 border-ink rounded-none shadow-brutal;
   }
 
   .card-lime {
@@ -53,7 +55,7 @@
 
   /* Form inputs */
   .input {
-    @apply w-full bg-white border-2 border-ink px-4 py-3 font-body text-ink
+    @apply w-full bg-chalk border-2 border-ink px-4 py-3 font-body text-ink
            placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-lime
            focus:ring-offset-0 rounded-none;
   }
