@@ -1,3 +1,5 @@
+import type { CalculationResultDto } from './calculation.types.js';
+
 // ─── Site DTOs ────────────────────────────────────────────────────────────────
 
 export type EnergyUnit = 'kWh' | 'MWh' | 'GJ' | 'MJ';
@@ -24,7 +26,7 @@ export interface CreateSiteMaterialDto {
 
 export interface CreateSiteDto {
   name: string;
-  description?: string;
+  description?: string | undefined;
   areaSqm: number;
   parkingSpaces: number;
   annualEnergyConsumption: number;

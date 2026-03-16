@@ -12,7 +12,7 @@ export interface ApiErrorResponse {
   error: {
     code: string;
     message: string;
-    details?: Record<string, string[]>; // field-level validation errors
+    details?: Record<string, string[]> | undefined; // field-level validation errors
   };
 }
 

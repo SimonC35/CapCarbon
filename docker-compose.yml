@@ -19,6 +19,36 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: carbonsite_api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-carbonsite}:${POSTGRES_PASSWORD:-carbonsite_dev}@postgres:5432/${POSTGRES_DB:-carbonsite}
+      CORS_ORIGINS: http://localhost
+    ports:
+      - '${API_PORT:-3001}:3001'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:${API_PORT:-3001}
+    container_name: carbonsite_web
+    restart: unless-stopped
+    ports:
+      - '${WEB_PORT:-80}:80'
+    depends_on:
+      - api
+
 volumes:
   carbonsite_postgres_data:
     driver: local
