@@ -23,6 +23,9 @@ export function SiteDetailPage() {
   const [recalcError, setRecalcError] = useState<string | null>(null);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   async function handleDownloadPdf() {
     if (!id || !site) return;
@@ -34,6 +37,20 @@ export function SiteDetailPage() {
       setPdfError(err instanceof ApiError ? err.message : 'Erreur lors de la génération du PDF.');
     } finally {
       setIsDownloadingPdf(false);
+    }
+  }
+
+  async function handleDelete() {
+    if (!id) return;
+    setIsDeleting(true);
+    setDeleteError(null);
+    try {
+      await apiClient.sites.delete(id);
+      navigate('/sites');
+    } catch (err) {
+      setDeleteError(err instanceof ApiError ? err.message : 'Erreur lors de la suppression.');
+      setIsDeleting(false);
+      setConfirmDelete(false);
     }
   }
 
@@ -72,7 +89,39 @@ export function SiteDetailPage() {
               <p className="font-body text-sm text-ink/60 mt-1">{site.description}</p>
             )}
           </div>
-          <Badge color="capgemini-light">v{latestCalculation?.calculationVersion ?? '—'}</Badge>
+          <div className="flex items-center gap-2">
+            <Badge color="capgemini-light">v{latestCalculation?.calculationVersion ?? '—'}</Badge>
+            <button
+              onClick={() => navigate(`/sites/${id ?? ''}/edit`)}
+              className="font-display font-bold text-xs border-2 border-ink px-2 py-1 bg-white hover:bg-ink hover:text-chalk transition-all shadow-brutal active:shadow-none active:translate-x-0.5 active:translate-y-0.5"
+            >
+              ✎ Modifier
+            </button>
+            {!confirmDelete ? (
+              <button
+                onClick={() => setConfirmDelete(true)}
+                className="font-display font-bold text-xs border-2 border-ink px-2 py-1 bg-white hover:bg-red-600 hover:text-white hover:border-red-600 transition-all shadow-brutal active:shadow-none active:translate-x-0.5 active:translate-y-0.5"
+              >
+                ✕ Supprimer
+              </button>
+            ) : (
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => void handleDelete()}
+                  disabled={isDeleting}
+                  className="font-display font-bold text-xs border-2 border-red-600 px-2 py-1 bg-red-600 text-white hover:bg-red-700 transition-all disabled:opacity-60"
+                >
+                  {isDeleting ? '…' : 'Confirmer'}
+                </button>
+                <button
+                  onClick={() => setConfirmDelete(false)}
+                  className="font-display font-bold text-xs border-2 border-ink px-2 py-1 hover:bg-ink hover:text-chalk transition-all"
+                >
+                  Annuler
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -86,6 +135,7 @@ export function SiteDetailPage() {
       )}
 
       {recalcError && <ErrorMessage message={recalcError} />}
+      {deleteError && <ErrorMessage message={deleteError} />}
 
       <div className="flex flex-wrap gap-2">
         <Button
