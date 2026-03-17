@@ -7,6 +7,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { CreateSitePage } from './pages/CreateSitePage';
 import { SiteListPage } from './pages/SiteListPage';
 import { SiteDetailPage } from './pages/SiteDetailPage';
+import { EditSitePage } from './pages/EditSitePage';
 import { ComparisonPage } from './pages/ComparisonPage';
 import { ImpactZonePage } from './pages/ImpactZonePage';
 
@@ -26,6 +27,7 @@ export function App() {
               <Route path="/sites" element={<SiteListPage />} />
               <Route path="/sites/new" element={<CreateSitePage />} />
               <Route path="/sites/:id" element={<SiteDetailPage />} />
+              <Route path="/sites/:id/edit" element={<EditSitePage />} />
               <Route path="/sites/:id/impact" element={<ImpactZonePage />} />
               <Route path="/compare" element={<ComparisonPage />} />
             </Route>

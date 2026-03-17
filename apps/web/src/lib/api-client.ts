@@ -1,6 +1,7 @@
 import type {
   ApiResponse,
   CreateSiteDto,
+  UpdateSiteDto,
   SiteDto,
   SiteListItemDto,
   CalculationResultDto,
@@ -90,6 +91,9 @@ export const apiClient = {
 
     recalculate: (id: string): Promise<CalculationResultDto> =>
       request(`/sites/${id}/calculate`, { method: 'POST' }),
+
+    update: (id: string, body: UpdateSiteDto): Promise<{ site: SiteDto; calculation: CalculationResultDto }> =>
+      request(`/sites/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
 
     delete: (id: string): Promise<void> =>
       request(`/sites/${id}`, { method: 'DELETE' }),
