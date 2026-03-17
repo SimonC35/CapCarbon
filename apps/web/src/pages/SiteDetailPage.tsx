@@ -25,7 +25,7 @@ export function SiteDetailPage() {
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   async function handleDownloadPdf() {
     if (!id || !site) return;
@@ -50,7 +50,7 @@ export function SiteDetailPage() {
     } catch (err) {
       setDeleteError(err instanceof ApiError ? err.message : 'Erreur lors de la suppression.');
       setIsDeleting(false);
-      setConfirmDelete(false);
+      setShowDeleteModal(false);
     }
   }
 
@@ -73,7 +73,41 @@ export function SiteDetailPage() {
   if (!site) return <ErrorMessage message="Site introuvable." />;
 
   return (
-    <div className="flex flex-col gap-5 animate-slide-up">
+    <>
+      {showDeleteModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+            onClick={() => !isDeleting && setShowDeleteModal(false)}
+          />
+          <div className="relative z-10 bg-chalk border-3 border-ink shadow-brutal p-6 w-full max-w-sm mx-4 flex flex-col gap-4">
+            <h2 className="font-display font-bold text-lg leading-tight">Supprimer le site ?</h2>
+            <p className="font-body text-sm text-ink/70">
+              Cette action est irréversible. Le site{' '}
+              <span className="font-bold text-ink">{site.name}</span> et toutes ses données seront
+              définitivement supprimés.
+            </p>
+            {deleteError && <ErrorMessage message={deleteError} />}
+            <div className="flex gap-2 justify-end">
+              <button
+                onClick={() => setShowDeleteModal(false)}
+                disabled={isDeleting}
+                className="font-display font-bold text-sm border-2 border-ink px-4 py-2 bg-white hover:bg-ink hover:text-chalk transition-all disabled:opacity-60"
+              >
+                Annuler
+              </button>
+              <button
+                onClick={() => void handleDelete()}
+                disabled={isDeleting}
+                className="font-display font-bold text-sm border-2 border-red-600 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition-all shadow-brutal active:shadow-none active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-60"
+              >
+                {isDeleting ? '…' : 'Supprimer définitivement'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="flex flex-col gap-5 animate-slide-up">
       {/* Header */}
       <div className="flex flex-col gap-2">
         <button
@@ -97,30 +131,12 @@ export function SiteDetailPage() {
             >
               ✎ Modifier
             </button>
-            {!confirmDelete ? (
-              <button
-                onClick={() => setConfirmDelete(true)}
-                className="font-display font-bold text-xs border-2 border-ink px-2 py-1 bg-white hover:bg-red-600 hover:text-white hover:border-red-600 transition-all shadow-brutal active:shadow-none active:translate-x-0.5 active:translate-y-0.5"
-              >
-                ✕ Supprimer
-              </button>
-            ) : (
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => void handleDelete()}
-                  disabled={isDeleting}
-                  className="font-display font-bold text-xs border-2 border-red-600 px-2 py-1 bg-red-600 text-white hover:bg-red-700 transition-all disabled:opacity-60"
-                >
-                  {isDeleting ? '…' : 'Confirmer'}
-                </button>
-                <button
-                  onClick={() => setConfirmDelete(false)}
-                  className="font-display font-bold text-xs border-2 border-ink px-2 py-1 hover:bg-ink hover:text-chalk transition-all"
-                >
-                  Annuler
-                </button>
-              </div>
-            )}
+            <button
+              onClick={() => setShowDeleteModal(true)}
+              className="font-display font-bold text-xs border-2 border-ink px-2 py-1 bg-white hover:bg-red-600 hover:text-white hover:border-red-600 transition-all shadow-brutal active:shadow-none active:translate-x-0.5 active:translate-y-0.5"
+            >
+              ✕ Supprimer
+            </button>
           </div>
         </div>
       </div>
@@ -135,7 +151,6 @@ export function SiteDetailPage() {
       )}
 
       {recalcError && <ErrorMessage message={recalcError} />}
-      {deleteError && <ErrorMessage message={deleteError} />}
 
       <div className="flex flex-wrap gap-2">
         <Button
@@ -233,6 +248,7 @@ export function SiteDetailPage() {
         </Card>
       )}
     </div>
+    </>
   );
 }
 
