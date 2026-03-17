@@ -2,6 +2,13 @@
 
 export type ZoneIntensity = 'low' | 'medium' | 'high' | 'critical';
 
+export interface ContributorBreakdownDto {
+  /** Contributor name (material type, energy unit, or 'parking') */
+  name: string;
+  /** CO₂ contribution of this individual source in its zone (kg CO₂e) */
+  co2Kg: number;
+}
+
 export interface ImpactZoneDto {
   /** Stable identifier for the zone */
   zoneId: string;
@@ -15,6 +22,8 @@ export interface ImpactZoneDto {
   intensity: ZoneIntensity;
   /** Material types or factors that contribute to this zone */
   contributors: string[];
+  /** Per-contributor CO₂ breakdown — used to build the material × zone matrix */
+  contributorBreakdown: ContributorBreakdownDto[];
 }
 
 export interface ImpactZonesResponseDto {
