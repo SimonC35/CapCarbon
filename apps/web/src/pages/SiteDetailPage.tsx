@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useSiteDetail } from '../hooks/useSiteDetail.ts';
 import {
   Spinner,
@@ -11,7 +11,7 @@ import {
 } from '../components/ui/index.tsx';
 import { HistoryLineChart } from '../components/charts/HistoryLineChart';
 import { EmissionsDonutChart } from '../components/charts/EmissionsDonutChart';
-import { apiClient, ApiError } from '../lib/api-client.ts';
+import { apiClient, ApiError, downloadSiteReportPdf } from '../lib/api-client.ts';
 import { formatCo2, formatDate } from '../lib/format.ts';
 import type { CalculationResultDto } from '@carbonsite/types';
 
@@ -21,6 +21,21 @@ export function SiteDetailPage() {
   const { site, latestCalculation, history, isLoading, error, refetch } = useSiteDetail(id ?? '');
   const [isRecalculating, setIsRecalculating] = useState(false);
   const [recalcError, setRecalcError] = useState<string | null>(null);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
+
+  async function handleDownloadPdf() {
+    if (!id || !site) return;
+    setIsDownloadingPdf(true);
+    setPdfError(null);
+    try {
+      await downloadSiteReportPdf(id, site.name);
+    } catch (err) {
+      setPdfError(err instanceof ApiError ? err.message : 'Erreur lors de la génération du PDF.');
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  }
 
   async function handleRecalculate() {
     if (!id) return;
@@ -72,13 +87,34 @@ export function SiteDetailPage() {
 
       {recalcError && <ErrorMessage message={recalcError} />}
 
-      <Button
-        variant="secondary"
-        isLoading={isRecalculating}
-        onClick={() => void handleRecalculate()}
-      >
-        ↻ Recalculate
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="secondary"
+          isLoading={isRecalculating}
+          onClick={() => void handleRecalculate()}
+        >
+          ↻ Recalculate
+        </Button>
+        {latestCalculation && (
+          <>
+            <Link
+              to={`/sites/${id ?? ''}/impact`}
+              className="btn-secondary text-sm py-2 px-4 font-display font-bold border-3 border-ink bg-white hover:bg-ink hover:text-chalk transition-all inline-block"
+            >
+              ⊞ Zones d'impact
+            </Link>
+            <Button
+              variant="secondary"
+              isLoading={isDownloadingPdf}
+              onClick={() => void handleDownloadPdf()}
+            >
+              ↓ Exporter PDF
+            </Button>
+          </>
+        )}
+      </div>
+
+      {pdfError && <ErrorMessage message={pdfError} />}
 
       {/* Site inputs */}
       <Card>
@@ -127,6 +163,15 @@ export function SiteDetailPage() {
                 <div>
                   <p className="font-body text-ink/50 text-xs">{formatDate(entry.createdAt)}</p>
                   <p className="font-mono text-xs text-ink/40">v{entry.calculationVersion}</p>
+                  {entry.factorSource && (
+                    <p className="text-xs text-ink/40 font-body">
+                      {entry.factorSource === 'base_carbone_api'
+                        ? 'ADEME Base Carbone'
+                        : entry.factorSource === 'mixed'
+                        ? 'ADEME + local'
+                        : 'Référence locale'}
+                    </p>
+                  )}
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-display font-bold">{formatCo2(entry.totalCo2Kg)}</span>

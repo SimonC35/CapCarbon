@@ -10,6 +10,9 @@ import { loginSchema, registerSchema } from './modules/auth/auth.schema.js';
 import * as siteController from './modules/site/site.controller.js';
 import * as authController from './modules/auth/auth.controller.js';
 import * as dashboardController from './modules/dashboard/dashboard.controller.js';
+import * as comparisonController from './modules/comparison/comparison.controller.js';
+import * as impactZonesController from './modules/impact-zones/impact-zones.controller.js';
+import * as reportingController from './modules/reporting/reporting.controller.js';
 import type { HealthDto, ApiSuccessResponse } from '@carbonsite/types';
 
 export function createApp(): express.Application {
@@ -27,7 +30,7 @@ export function createApp(): express.Application {
       data: {
         status: 'ok',
         timestamp: new Date().toISOString(),
-        version: '2.0.0',
+        version: '3.0.0',
       },
     };
     res.json(body);
@@ -50,6 +53,15 @@ export function createApp(): express.Application {
 
   // ── Calculations (protected) ───────────────────────────────────────────────
   app.post('/sites/:id/calculate', requireAuth, siteController.handleRecalculate);
+
+  // ── Palier 3: Impact zones (protected) ────────────────────────────────────
+  app.get('/sites/:id/impact-zones', requireAuth, impactZonesController.handleGetImpactZones);
+
+  // ── Palier 3: PDF Report (protected) ──────────────────────────────────────
+  app.get('/sites/:id/report.pdf', requireAuth, reportingController.handleGetSiteReportPdf);
+
+  // ── Palier 3: Comparison (protected) ──────────────────────────────────────
+  app.post('/comparison/sites', requireAuth, comparisonController.handleCompareSites);
 
   // ── 404 catch-all ─────────────────────────────────────────────────────────
   app.use((_req, res) => {

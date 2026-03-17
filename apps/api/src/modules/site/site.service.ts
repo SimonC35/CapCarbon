@@ -1,27 +1,66 @@
 import type { SiteDto, SiteListItemDto, CalculationResultDto } from '@carbonsite/types';
 import * as siteRepository from './site.repository.js';
-import { calculateSiteFootprint } from '../calculation/calculation.service.js';
+import {
+  calculateSiteFootprint,
+  calculateSiteFootprintEnriched,
+} from '../calculation/calculation.service.js';
 import * as historyRepository from '../history/history.repository.js';
+import { resolveAllFactorsForSite } from '../base-carbone/base-carbone.service.js';
 import { AppError } from '../../shared/errors/AppError.js';
 import type { CreateSiteInput, UpdateSiteInput } from './site.schema.js';
+
+// ─── Helpers ───────────────────────────────────────────────────────────────
+
+/**
+ * Resolves Base Carbone factors and runs the enriched calculation.
+ * Falls back to the synchronous local calculation if resolution fails globally.
+ */
+async function runCalculation(site: SiteDto): Promise<CalculationResultDto> {
+  const materialTypes = site.materials.map((m) => m.materialType);
+
+  try {
+    const { snapshot, overallSource } = await resolveAllFactorsForSite(
+      materialTypes,
+      site.energyUnit,
+    );
+
+    const { breakdown } = calculateSiteFootprintEnriched(
+      {
+        areaSqm: site.areaSqm,
+        parkingSpaces: site.parkingSpaces,
+        annualEnergyConsumption: site.annualEnergyConsumption,
+        energyUnit: site.energyUnit,
+        employeeCount: site.employeeCount,
+        materials: site.materials,
+      },
+      snapshot,
+      overallSource,
+    );
+
+    return historyRepository.saveCalculationResult(site.id, breakdown);
+  } catch (err) {
+    // Unexpected failure in the enriched path — fallback to local sync calculation
+    console.warn('[SiteService] Enriched calculation failed, using local fallback:', err);
+    const breakdown = calculateSiteFootprint({
+      areaSqm: site.areaSqm,
+      parkingSpaces: site.parkingSpaces,
+      annualEnergyConsumption: site.annualEnergyConsumption,
+      energyUnit: site.energyUnit,
+      employeeCount: site.employeeCount,
+      materials: site.materials,
+    });
+    return historyRepository.saveCalculationResult(site.id, breakdown);
+  }
+}
+
+// ─── Service functions ─────────────────────────────────────────────────────
 
 export async function createSiteWithCalculation(
   input: CreateSiteInput,
   userId: string,
 ): Promise<{ site: SiteDto; calculation: CalculationResultDto }> {
   const site = await siteRepository.createSite(input, userId);
-
-  const breakdown = calculateSiteFootprint({
-    areaSqm: site.areaSqm,
-    parkingSpaces: site.parkingSpaces,
-    annualEnergyConsumption: site.annualEnergyConsumption,
-    energyUnit: site.energyUnit,
-    employeeCount: site.employeeCount,
-    materials: site.materials,
-  });
-
-  const calculation = await historyRepository.saveCalculationResult(site.id, breakdown);
-
+  const calculation = await runCalculation(site);
   return { site, calculation };
 }
 
@@ -72,17 +111,7 @@ export async function recalculateSite(
 ): Promise<CalculationResultDto> {
   const site = await siteRepository.findSiteById(id, userId);
   if (!site) throw AppError.notFound('Site', id);
-
-  const breakdown = calculateSiteFootprint({
-    areaSqm: site.areaSqm,
-    parkingSpaces: site.parkingSpaces,
-    annualEnergyConsumption: site.annualEnergyConsumption,
-    energyUnit: site.energyUnit,
-    employeeCount: site.employeeCount,
-    materials: site.materials,
-  });
-
-  return historyRepository.saveCalculationResult(id, breakdown);
+  return runCalculation(site);
 }
 
 export async function updateSiteAndRecalculate(
@@ -94,17 +123,7 @@ export async function updateSiteAndRecalculate(
   if (!existing) throw AppError.notFound('Site', id);
 
   const site = await siteRepository.updateSite(id, input);
-
-  const breakdown = calculateSiteFootprint({
-    areaSqm: site.areaSqm,
-    parkingSpaces: site.parkingSpaces,
-    annualEnergyConsumption: site.annualEnergyConsumption,
-    energyUnit: site.energyUnit,
-    employeeCount: site.employeeCount,
-    materials: site.materials,
-  });
-
-  const calculation = await historyRepository.saveCalculationResult(site.id, breakdown);
+  const calculation = await runCalculation(site);
 
   return { site, calculation };
 }

@@ -34,6 +34,14 @@ export function AppShell() {
             >
               Sites
             </NavLink>
+            <NavLink
+              to="/compare"
+              className={({ isActive }) =>
+                isActive ? 'text-lime' : 'text-chalk/70 hover:text-chalk transition-colors'
+              }
+            >
+              Comparer
+            </NavLink>
             <button
               onClick={() => navigate('/sites/new')}
               className="btn-lime text-sm py-1.5 px-4"
@@ -95,6 +103,17 @@ export function AppShell() {
         >
           <span className="text-lg leading-none">＋</span>
           New
+        </NavLink>
+        <NavLink
+          to="/compare"
+          className={({ isActive }) =>
+            `flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 transition-colors ${
+              isActive ? 'text-lime' : 'text-chalk/60'
+            }`
+          }
+        >
+          <span className="text-lg leading-none">⇄</span>
+          Comp.
         </NavLink>
         <button
           onClick={logout}

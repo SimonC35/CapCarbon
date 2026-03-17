@@ -34,6 +34,15 @@ function isTokenPayload(payload: JwtPayload | string): payload is TokenPayload {
   );
 }
 
+/** Typed request shape after requireAuth middleware has run. */
+export interface AuthRequest extends Request {
+  user: AuthenticatedUser;
+  /** Convenience alias — same as req.user.id */
+  get userId(): string;
+  /** Convenience alias — same as req.user.name */
+  get userName(): string;
+}
+
 export function requireAuth(req: Request, _res: Response, next: NextFunction): void {
   const authHeader = req.headers.authorization;
   if (!authHeader?.startsWith('Bearer ')) {

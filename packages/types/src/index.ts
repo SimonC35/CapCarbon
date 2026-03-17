@@ -34,3 +34,16 @@ export type {
   DashboardSiteItemDto,
   DashboardSummaryDto,
 } from './dashboard.types.js';
+
+export type {
+  ComparisonSiteDto,
+  ComparisonSummary,
+  ComparisonResponseDto,
+  ComparisonRequestDto,
+} from './comparison.types.js';
+
+export type {
+  ZoneIntensity,
+  ImpactZoneDto,
+  ImpactZonesResponseDto,
+} from './impact-zones.types.js';

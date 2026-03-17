@@ -96,6 +96,14 @@ model CalculationHistory {
   co2PerSqm            Float?
   co2PerEmployee       Float?
   calculationVersion   String
+
+  // Palier 3 — factor traceability
+  // 'base_carbone_api' | 'local_fallback' | 'mixed'
+  factorSource          String?
+  // Snapshot of the resolved factors used, keyed by materialType / energyUnit
+  // Stored as JSON so old calculations remain self-contained and reproducible.
+  externalFactorSnapshot Json?
+
   createdAt            DateTime @default(now())
 
   site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)

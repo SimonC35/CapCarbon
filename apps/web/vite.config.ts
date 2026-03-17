@@ -70,6 +70,15 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       host: true, // écoute sur 0.0.0.0 → accessible depuis le réseau local
+      proxy: {
+        // Proxie /api/* → http://localhost:3001/* en dev
+        // Le browser ne voit que localhost:5173 → zéro problème CORS en dev
+        '/api': {
+          target: 'http://localhost:3001',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api/, ''),
+        },
+      },
     },
   };
 });

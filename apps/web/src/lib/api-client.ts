@@ -9,6 +9,9 @@ import type {
   TokenResponseDto,
   AuthUserDto,
   DashboardSummaryDto,
+  ComparisonRequestDto,
+  ComparisonResponseDto,
+  ImpactZonesResponseDto,
 } from '@carbonsite/types';
 import { getToken } from './auth';
 
@@ -90,7 +93,42 @@ export const apiClient = {
 
     delete: (id: string): Promise<void> =>
       request(`/sites/${id}`, { method: 'DELETE' }),
+
+    getImpactZones: (id: string): Promise<ImpactZonesResponseDto> =>
+      request(`/sites/${id}/impact-zones`),
+
+    /** Returns a URL to stream the PDF — must be opened in a new tab with the auth token. */
+    getReportPdfUrl: (id: string): string => `${BASE_URL}/sites/${id}/report.pdf`,
+  },
+
+  comparison: {
+    compare: (body: ComparisonRequestDto): Promise<ComparisonResponseDto> =>
+      request('/comparison/sites', { method: 'POST', body: JSON.stringify(body) }),
   },
 };
+
+/**
+ * Downloads a PDF report for a site by fetching it with the auth token
+ * and triggering a browser download.
+ */
+export async function downloadSiteReportPdf(siteId: string, siteName: string): Promise<void> {
+  const response = await fetch(`${BASE_URL}/sites/${siteId}/report.pdf`, {
+    headers: authHeaders(),
+  });
+
+  if (!response.ok) {
+    throw new ApiError('REPORT_ERROR', `Failed to generate report: ${response.statusText}`);
+  }
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `rapport-${siteName.replace(/[^a-z0-9]/gi, '-').toLowerCase()}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
 
 export { ApiError };
