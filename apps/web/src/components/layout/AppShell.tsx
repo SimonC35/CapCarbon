@@ -24,7 +24,7 @@ export function AppShell() {
                 isActive ? 'text-lime' : 'text-chalk/70 hover:text-chalk transition-colors'
               }
             >
-              Dashboard
+              Tableau de bord
             </NavLink>
             <NavLink
               to="/sites"
@@ -46,7 +46,7 @@ export function AppShell() {
               onClick={() => navigate('/sites/new')}
               className="btn-lime text-sm py-1.5 px-4"
             >
-              + New
+              + Nouveau
             </button>
             {user && (
               <div className="flex items-center gap-2 border-l-2 border-chalk/20 pl-4">
@@ -55,7 +55,7 @@ export function AppShell() {
                   onClick={logout}
                   className="text-xs text-chalk/40 hover:text-coral transition-colors font-display"
                 >
-                  Sign out
+                  Déconnexion
                 </button>
               </div>
             )}
@@ -80,7 +80,7 @@ export function AppShell() {
           }
         >
           <span className="text-lg leading-none">⊞</span>
-          Dash
+          Accueil
         </NavLink>
         <NavLink
           to="/sites"
@@ -102,7 +102,7 @@ export function AppShell() {
           }
         >
           <span className="text-lg leading-none">＋</span>
-          New
+          Nouveau
         </NavLink>
         <NavLink
           to="/compare"
@@ -120,7 +120,7 @@ export function AppShell() {
           className="flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 text-chalk/60 hover:text-coral transition-colors"
         >
           <span className="text-lg leading-none">⏻</span>
-          Sign out
+          Quitter
         </button>
       </nav>
     </div>

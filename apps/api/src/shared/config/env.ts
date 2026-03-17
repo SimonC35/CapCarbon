@@ -28,7 +28,7 @@ export const env = {
   jwtExpiresIn: optionalEnv('JWT_EXPIRES_IN', '7d'),
   baseCarboneApiUrl: optionalEnv(
     'BASE_CARBONE_API_URL',
-    'https://data.ademe.fr/data-fair/api/v1/datasets/base-carboneademe',
+    'https://data.ademe.fr/data-fair/api/v1/datasets/base-carboner',
   ),
   baseCarboneCacheTtlMs: parseInt(optionalEnv('BASE_CARBONE_CACHE_TTL_MS', '3600000'), 10),
 } as const;

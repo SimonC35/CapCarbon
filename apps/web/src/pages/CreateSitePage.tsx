@@ -11,14 +11,12 @@ interface MaterialRow {
 }
 
 const MATERIAL_OPTIONS: { value: MaterialType; label: string }[] = [
-  { value: 'concrete', label: 'Concrete' },
-  { value: 'steel', label: 'Steel' },
-  { value: 'wood', label: 'Wood' },
-  { value: 'glass', label: 'Glass' },
-  { value: 'aluminum', label: 'Aluminum' },
-  { value: 'brick', label: 'Brick' },
-  { value: 'insulation', label: 'Insulation' },
-  { value: 'other', label: 'Other' },
+  { value: 'concrete', label: 'Béton' },
+  { value: 'steel', label: 'Acier' },
+  { value: 'wood', label: 'Bois' },
+  { value: 'glass', label: 'Verre' },
+  { value: 'aluminum', label: 'Aluminium' },
+  { value: 'brick', label: 'Brique' },
 ];
 
 const UNIT_OPTIONS: { value: MaterialQuantityUnit; label: string }[] = [
@@ -59,15 +57,15 @@ export function CreateSitePage() {
 
   function validate(): boolean {
     const next: Record<string, string> = {};
-    if (!name.trim()) next['name'] = 'Site name is required.';
-    if (!areaSqm || parseFloat(areaSqm) <= 0) next['areaSqm'] = 'Area must be a positive number.';
+    if (!name.trim()) next['name'] = 'Le nom du site est requis.';
+    if (!areaSqm || parseFloat(areaSqm) <= 0) next['areaSqm'] = 'La surface doit être un nombre positif.';
     if (!annualEnergyConsumption || parseFloat(annualEnergyConsumption) < 0)
-      next['annualEnergyConsumption'] = 'Energy consumption is required.';
+      next['annualEnergyConsumption'] = 'La consommation énergétique est requise.';
     if (!employeeCount || parseInt(employeeCount, 10) < 0)
-      next['employeeCount'] = 'Employee count is required.';
+      next['employeeCount'] = 'Le nombre d\'employés est requis.';
     materials.forEach((m, i) => {
       if (!m.quantity || parseFloat(m.quantity) <= 0)
-        next[`material_${i}_quantity`] = 'Enter a positive quantity.';
+        next[`material_${i}_quantity`] = 'Saisissez une quantité positive.';
     });
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -98,7 +96,7 @@ export function CreateSitePage() {
       navigate(`/sites/${result.site.id}`);
     } catch (err) {
       setSubmitError(
-        err instanceof ApiError ? err.message : 'Something went wrong. Please try again.',
+        err instanceof ApiError ? err.message : 'Une erreur est survenue. Veuillez réessayer.',
       );
     } finally {
       setIsSubmitting(false);
@@ -120,9 +118,9 @@ export function CreateSitePage() {
   return (
     <div className="flex flex-col gap-6 animate-slide-up">
       <div>
-        <h1 className="font-display font-bold text-3xl">New Site</h1>
+        <h1 className="font-display font-bold text-3xl">Nouveau site</h1>
         <p className="text-ink/60 font-body text-sm mt-1">
-          Fill in your site details to get a CO₂ estimate.
+          Renseignez les informations du site pour obtenir une estimation CO₂.
         </p>
       </div>
 
@@ -130,25 +128,25 @@ export function CreateSitePage() {
 
       {/* Basic info */}
       <Card>
-        <h2 className="font-display font-bold text-base mb-4">Basic info</h2>
+        <h2 className="font-display font-bold text-base mb-4">Informations générales</h2>
         <div className="flex flex-col gap-4">
           <Input
-            label="Site name"
+            label="Nom du site"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             error={errors['name']}
-            placeholder="e.g. HQ Building Paris 8e"
+            placeholder="ex. Siège social Paris 8e"
           />
           <Input
             label="Description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Optional — office, warehouse, factory…"
+            placeholder="Optionnel — bureau, entrepôt, usine…"
           />
           <div className="grid grid-cols-2 gap-3">
             <Input
-              label="Total area"
+              label="Surface totale"
               required
               type="number"
               min="0"
@@ -158,7 +156,7 @@ export function CreateSitePage() {
               placeholder="m²"
             />
             <Input
-              label="Parking spaces"
+              label="Places de parking"
               type="number"
               min="0"
               value={parkingSpaces}
@@ -171,10 +169,10 @@ export function CreateSitePage() {
 
       {/* Energy */}
       <Card>
-        <h2 className="font-display font-bold text-base mb-4">⚡ Energy</h2>
+        <h2 className="font-display font-bold text-base mb-4">⚡ Énergie</h2>
         <div className="grid grid-cols-2 gap-3">
           <Input
-            label="Annual consumption"
+            label="Consommation annuelle"
             required
             type="number"
             min="0"
@@ -184,7 +182,7 @@ export function CreateSitePage() {
             placeholder="0"
           />
           <Select
-            label="Unit"
+            label="Unité"
             options={ENERGY_UNIT_OPTIONS}
             value={energyUnit}
             onChange={(e) => setEnergyUnit(e.target.value as EnergyUnit)}
@@ -194,9 +192,9 @@ export function CreateSitePage() {
 
       {/* People */}
       <Card>
-        <h2 className="font-display font-bold text-base mb-4">👥 People</h2>
+        <h2 className="font-display font-bold text-base mb-4">👥 Effectifs</h2>
         <Input
-          label="Employee count"
+          label="Nombre d'employés"
           required
           type="number"
           min="0"
@@ -210,12 +208,12 @@ export function CreateSitePage() {
       {/* Materials */}
       <Card>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-display font-bold text-base">🧱 Materials</h2>
+          <h2 className="font-display font-bold text-base">🧱 Matériaux</h2>
           <button
             onClick={addMaterial}
             className="font-display font-bold text-xs bg-lime border-2 border-ink px-2 py-1 shadow-brutal-sm active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all"
           >
-            + Add
+            + Ajouter
           </button>
         </div>
         <div className="flex flex-col gap-4">
@@ -230,12 +228,12 @@ export function CreateSitePage() {
                     onClick={() => removeMaterial(index)}
                     className="text-xs font-display font-bold text-coral hover:underline"
                   >
-                    Remove
+                    Supprimer
                   </button>
                 )}
               </div>
               <Select
-                label="Material type"
+                label="Type de matériau"
                 options={MATERIAL_OPTIONS}
                 value={mat.materialType}
                 onChange={(e) =>
@@ -244,7 +242,7 @@ export function CreateSitePage() {
               />
               <div className="grid grid-cols-2 gap-3">
                 <Input
-                  label="Quantity"
+                  label="Quantité"
                   type="number"
                   min="0"
                   value={mat.quantity}
@@ -253,7 +251,7 @@ export function CreateSitePage() {
                   placeholder="0"
                 />
                 <Select
-                  label="Unit"
+                  label="Unité"
                   options={UNIT_OPTIONS}
                   value={mat.quantityUnit}
                   onChange={(e) =>
@@ -274,7 +272,7 @@ export function CreateSitePage() {
           isLoading={isSubmitting}
           onClick={() => void handleSubmit()}
         >
-          Calculate carbon footprint →
+          Calculer l'empreinte carbone →
         </Button>
       </div>
     </div>

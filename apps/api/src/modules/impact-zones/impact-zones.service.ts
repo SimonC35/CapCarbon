@@ -37,7 +37,7 @@ const ZONE_DEFINITIONS: ZoneDefinition[] = [
   {
     zoneId: 'interior',
     label: 'Aménagements intérieurs',
-    materialTypes: ['wood', 'insulation', 'other'],
+    materialTypes: ['wood'],
   },
 ];
 

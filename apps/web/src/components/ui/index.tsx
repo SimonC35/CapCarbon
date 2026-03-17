@@ -34,7 +34,7 @@ export function Button({
       {isLoading ? (
         <span className="flex items-center gap-2">
           <span className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-          Loading…
+          Chargement…
         </span>
       ) : (
         children
@@ -145,7 +145,7 @@ export function Badge({ children, color = 'ink' }: BadgeProps) {
 
 // ─── Spinner ──────────────────────────────────────────────────────────────────
 
-export function Spinner({ label = 'Loading…' }: { label?: string }) {
+export function Spinner({ label = 'Chargement…' }: { label?: string }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-16 text-ink/50">
       <div className="w-8 h-8 border-3 border-ink border-t-transparent rounded-full animate-spin" />

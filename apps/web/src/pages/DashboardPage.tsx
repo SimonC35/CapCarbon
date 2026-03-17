@@ -11,7 +11,7 @@ export function DashboardPage() {
   const navigate = useNavigate();
   const { summary, isLoading, error } = useDashboard();
 
-  if (isLoading) return <Spinner label="Loading dashboard…" />;
+  if (isLoading) return <Spinner label="Chargement du tableau de bord…" />;
   if (error) return <ErrorMessage message={error} />;
   if (!summary) return null;
 
@@ -23,13 +23,13 @@ export function DashboardPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-3xl">Dashboard</h1>
+          <h1 className="font-display font-bold text-3xl">Tableau de bord</h1>
           <p className="font-body text-sm text-ink/50 mt-0.5">
-            Welcome back, {user?.name ?? 'there'}
+            Bonjour, {user?.name ?? 'vous'}
           </p>
         </div>
         <Button variant="lime" onClick={() => navigate('/sites/new')}>
-          + New
+          + Nouveau
         </Button>
       </div>
 
@@ -37,7 +37,7 @@ export function DashboardPage() {
       <div className="grid grid-cols-2 gap-3">
         <div className="card-lime p-4 col-span-2">
           <p className="font-body text-xs uppercase tracking-widest text-ink/60">
-            Total CO₂ (all sites)
+            CO₂ total (tous les sites)
           </p>
           <p className="font-display font-bold text-4xl leading-none mt-1">
             {hasSites ? formatCo2(kpi.totalCo2Kg) : '—'}
@@ -52,7 +52,7 @@ export function DashboardPage() {
           accent="border-l-coral"
         />
         <KpiCard
-          label="Operations"
+          label="Exploitation"
           value={hasSites ? formatCo2(kpi.operationCo2Kg) : '—'}
           unit="kg CO₂e"
           accent="border-l-sky"
@@ -64,7 +64,7 @@ export function DashboardPage() {
           accent="border-l-lime"
         />
         <KpiCard
-          label="Avg CO₂ / m²"
+          label="Moy. CO₂ / m²"
           value={kpi.avgCo2PerSqm !== null ? formatCo2(kpi.avgCo2PerSqm) : '—'}
           unit="kg/m²"
           accent="border-l-violet"
@@ -75,24 +75,24 @@ export function DashboardPage() {
       {hasSites ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="card p-4">
-            <p className="font-display font-bold text-sm mb-3">Construction vs Operations</p>
+            <p className="font-display font-bold text-sm mb-3">Construction vs Exploitation</p>
             <EmissionsDonutChart
               constructionCo2Kg={kpi.constructionCo2Kg}
               operationCo2Kg={kpi.operationCo2Kg}
             />
           </div>
           <div className="card p-4">
-            <p className="font-display font-bold text-sm mb-3">Top sites by CO₂</p>
+            <p className="font-display font-bold text-sm mb-3">Sites les plus émetteurs</p>
             <SitesBarChart sites={topSites} />
           </div>
         </div>
       ) : (
         <EmptyState
-          title="No sites yet"
-          description="Create your first site to see charts and KPIs."
+          title="Aucun site"
+          description="Créez votre premier site pour afficher les graphiques et KPIs."
           action={
             <Button variant="lime" onClick={() => navigate('/sites/new')}>
-              Create a site
+              Créer un site
             </Button>
           }
         />
@@ -102,12 +102,12 @@ export function DashboardPage() {
       {recentSites.length > 0 && (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-display font-bold text-base">Recent sites</h2>
+            <h2 className="font-display font-bold text-base">Sites récents</h2>
             <button
               onClick={() => navigate('/sites')}
               className="text-xs font-display font-bold text-ink/50 hover:text-ink transition-colors"
             >
-              See all →
+              Voir tout →
             </button>
           </div>
           <div className="flex flex-col gap-2">
@@ -131,7 +131,7 @@ export function DashboardPage() {
                         <span className="text-xs font-body font-normal text-ink/40 ml-1">kg</span>
                       </p>
                     ) : (
-                      <p className="font-body text-xs text-ink/40">No data</p>
+                      <p className="font-body text-xs text-ink/40">Aucune donnée</p>
                     )}
                   </div>
                 </div>

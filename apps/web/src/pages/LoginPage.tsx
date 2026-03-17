@@ -25,7 +25,7 @@ export function LoginPage() {
       login(result.token, result.user);
       navigate('/', { replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Login failed. Please try again.');
+      setError(err instanceof ApiError ? err.message : 'Échec de la connexion. Veuillez réessayer.');
     } finally {
       setIsLoading(false);
     }
@@ -41,7 +41,7 @@ export function LoginPage() {
           </div>
           <h1 className="font-display font-bold text-3xl">CarbonSite</h1>
           <p className="font-body text-sm text-ink/50 mt-1">
-            Carbon footprint estimator
+            Estimateur d'empreinte carbone
           </p>
         </div>
 
@@ -50,7 +50,7 @@ export function LoginPage() {
           onSubmit={(e) => void handleSubmit(e)}
           className="card p-6 flex flex-col gap-4"
         >
-          <h2 className="font-display font-bold text-xl">Sign in</h2>
+          <h2 className="font-display font-bold text-xl">Connexion</h2>
 
           {error && (
             <div className="bg-coral/10 border-2 border-coral p-3">
@@ -68,7 +68,7 @@ export function LoginPage() {
           />
 
           <Input
-            label="Password"
+            label="Mot de passe"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -77,14 +77,14 @@ export function LoginPage() {
           />
 
           <Button type="submit" variant="lime" isLoading={isLoading} className="w-full mt-1">
-            Sign in →
+            Se connecter →
           </Button>
         </form>
 
         {/* Demo hint */}
         <div className="card p-4 bg-lime/30 border-lime">
           <p className="font-display font-bold text-xs uppercase tracking-wide text-ink/60 mb-1">
-            Demo credentials
+            Identifiants démo
           </p>
           <p className="font-mono text-xs">demo@carbonsite.app</p>
           <p className="font-mono text-xs">Demo1234!</p>

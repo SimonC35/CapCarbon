@@ -16,6 +16,10 @@ export interface BaseCarboneRawLine {
   'Nom_poste_français': string;
   /** Total undecomposed post value (kg CO₂e per unit) */
   'Total_poste_non_décomposé': number | null;
+  /** Validity status — only 'Valide générique' entries should be used */
+  "Statut_de_l'élément": string | null;
+  /** ADEME element identifier (numeric string) */
+  "Identifiant_de_l'élément": string | null;
   /** Fossil CO₂ component */
   'CO2f': number | null;
   /** Fossil CH4 component */

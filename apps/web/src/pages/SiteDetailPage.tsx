@@ -45,15 +45,15 @@ export function SiteDetailPage() {
       await apiClient.sites.recalculate(id);
       refetch();
     } catch (err) {
-      setRecalcError(err instanceof ApiError ? err.message : 'Recalculation failed.');
+      setRecalcError(err instanceof ApiError ? err.message : 'Erreur lors du recalcul.');
     } finally {
       setIsRecalculating(false);
     }
   }
 
-  if (isLoading) return <Spinner label="Loading site…" />;
+  if (isLoading) return <Spinner label="Chargement du site…" />;
   if (error) return <ErrorMessage message={error} />;
-  if (!site) return <ErrorMessage message="Site not found." />;
+  if (!site) return <ErrorMessage message="Site introuvable." />;
 
   return (
     <div className="flex flex-col gap-5 animate-slide-up">
@@ -63,7 +63,7 @@ export function SiteDetailPage() {
           onClick={() => navigate('/sites')}
           className="text-xs font-display font-bold text-ink/50 hover:text-ink transition-colors w-fit"
         >
-          ← All sites
+          ← Tous les sites
         </button>
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -81,7 +81,7 @@ export function SiteDetailPage() {
         <ResultSection calculation={latestCalculation} site={site} />
       ) : (
         <Card>
-          <p className="font-body text-sm text-ink/60">No calculation yet.</p>
+          <p className="font-body text-sm text-ink/60">Aucun calcul effectué.</p>
         </Card>
       )}
 
@@ -93,7 +93,7 @@ export function SiteDetailPage() {
           isLoading={isRecalculating}
           onClick={() => void handleRecalculate()}
         >
-          ↻ Recalculate
+          ↻ Recalculer
         </Button>
         {latestCalculation && (
           <>
@@ -118,13 +118,13 @@ export function SiteDetailPage() {
 
       {/* Site inputs */}
       <Card>
-        <h2 className="font-display font-bold text-base mb-4">Site inputs</h2>
+        <h2 className="font-display font-bold text-base mb-4">Données du site</h2>
         <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-sm">
           {[
-            ['Area', `${site.areaSqm.toLocaleString()} m²`],
-            ['Employees', site.employeeCount.toString()],
-            ['Parking spaces', site.parkingSpaces.toString()],
-            ['Energy / year', `${site.annualEnergyConsumption.toLocaleString()} ${site.energyUnit}`],
+            ['Surface', `${site.areaSqm.toLocaleString()} m²`],
+            ['Employés', site.employeeCount.toString()],
+            ['Places de parking', site.parkingSpaces.toString()],
+            ['Énergie / an', `${site.annualEnergyConsumption.toLocaleString()} ${site.energyUnit}`],
           ].map(([label, value]) => (
             <div key={label}>
               <p className="font-body text-ink/50 text-xs uppercase tracking-wide">{label}</p>
@@ -135,7 +135,7 @@ export function SiteDetailPage() {
 
         {site.materials.length > 0 && (
           <div className="mt-4 border-t-2 border-ink/10 pt-4">
-            <p className="font-display font-bold text-sm mb-2">Materials</p>
+            <p className="font-display font-bold text-sm mb-2">Matériaux</p>
             <div className="flex flex-col gap-1">
               {site.materials.map((m) => (
                 <div key={m.id} className="flex justify-between text-sm">
@@ -156,7 +156,7 @@ export function SiteDetailPage() {
       {/* Calculation history */}
       {history.length > 1 && (
         <Card>
-          <h2 className="font-display font-bold text-base mb-3">Calculation history</h2>
+          <h2 className="font-display font-bold text-base mb-3">Historique des calculs</h2>
           <div className="flex flex-col divide-y-2 divide-ink/10">
             {history.map((entry, i) => (
               <div key={entry.id} className="py-2.5 flex items-center justify-between text-sm">
@@ -175,7 +175,7 @@ export function SiteDetailPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-display font-bold">{formatCo2(entry.totalCo2Kg)}</span>
-                  {i === 0 && <Badge color="lime">Latest</Badge>}
+                  {i === 0 && <Badge color="lime">Dernier</Badge>}
                 </div>
               </div>
             ))}
@@ -198,12 +198,17 @@ function ResultSection({
       {/* Hero total */}
       <div className="card-lime p-5">
         <p className="font-body text-xs uppercase tracking-widest text-ink/60 mb-1">
-          Total CO₂ equivalent
+          CO₂ total équivalent
         </p>
         <p className="font-display font-bold text-5xl leading-none">
           {formatCo2(calculation.totalCo2Kg)}
         </p>
-        <p className="font-body text-sm text-ink/60 mt-1">kg CO₂e</p>
+        <div className="flex items-center justify-between mt-1">
+          <p className="font-body text-sm text-ink/60">kg CO₂e</p>
+          {(calculation.factorSource === 'base_carbone_api' || calculation.factorSource === 'mixed') && (
+            <span className="font-body text-xs text-ink/40">✦ via api ademe</span>
+          )}
+        </div>
       </div>
 
       {/* Breakdown */}
@@ -215,14 +220,14 @@ function ResultSection({
           accent="coral"
         />
         <MetricCard
-          label="Operations"
+          label="Exploitation"
           value={formatCo2(calculation.operationCo2Kg)}
           unit="kg CO₂e"
           accent="sky"
         />
         {calculation.co2PerSqm !== null && (
           <MetricCard
-            label="Per m²"
+            label="Par m²"
             value={formatCo2(calculation.co2PerSqm)}
             unit="kg/m²"
             accent="lime"
@@ -230,9 +235,9 @@ function ResultSection({
         )}
         {calculation.co2PerEmployee !== null && (
           <MetricCard
-            label="Per employee"
+            label="Par employé"
             value={formatCo2(calculation.co2PerEmployee)}
-            unit="kg/person"
+            unit="kg/pers."
             accent="lime"
           />
         )}
@@ -247,7 +252,7 @@ function ResultSection({
 
       {/* Donut chart */}
       <div className="card p-4">
-        <p className="font-display font-bold text-sm mb-1">Construction vs Operations</p>
+        <p className="font-display font-bold text-sm mb-1">Construction vs Exploitation</p>
         <EmissionsDonutChart
           constructionCo2Kg={calculation.constructionCo2Kg}
           operationCo2Kg={calculation.operationCo2Kg}
@@ -271,7 +276,7 @@ function BreakdownBar({
 
   return (
     <div className="card p-4 flex flex-col gap-2">
-      <p className="font-display font-bold text-sm">Breakdown</p>
+      <p className="font-display font-bold text-sm">Répartition</p>
       <div className="flex h-6 border-2 border-ink overflow-hidden">
         <div
           className="bg-coral transition-all duration-500"
@@ -289,7 +294,7 @@ function BreakdownBar({
         </span>
         <span className="flex items-center gap-1">
           <span className="inline-block w-3 h-3 bg-sky border border-ink" />
-          Operations {operationPct.toFixed(0)}%
+          Exploitation {operationPct.toFixed(0)}%
         </span>
       </div>
     </div>

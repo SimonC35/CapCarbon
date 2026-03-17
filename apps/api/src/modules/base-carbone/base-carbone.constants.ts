@@ -11,7 +11,11 @@ export const API_FIELDS = {
   NOM_POSTE: 'Nom_poste_français',
   TOTAL: 'Total_poste_non_décomposé',
   CO2F: 'CO2f',
+  STATUT: "Statut_de_l'élément",
+  ID_ELEMENT: "Identifiant_de_l'élément",
 } as const;
+
+export const STATUT_VALIDE = 'Valide générique';
 
 // ─── Unit normalisation map ────────────────────────────────────────────────
 // Maps French unit strings from the API to our internal canonical unit keys.
@@ -46,62 +50,61 @@ export interface CategoryDefinition {
   fallbackLabel: string;
 }
 
-export const MATERIAL_CATEGORY_DEFINITIONS: Record<MaterialType, CategoryDefinition> = {
+// ─── ADEME line IDs ────────────────────────────────────────────────────────
+// Direct lookup by dataset row ID — bypasses text search entirely.
+// Use: GET /lines/{id}
+
+export const MATERIAL_IDS: Partial<Record<MaterialType, number>> = {
+  steel:    26729,
+  concrete: 20719,
+  wood:     20721,
+  glass:    20546,
+  aluminum: 20531,
+  brick:    34684,
+};
+
+export const MATERIAL_CATEGORY_DEFINITIONS: Partial<Record<MaterialType, CategoryDefinition>> = {
   concrete: {
-    aliases: ['béton', 'béton armé', 'béton prêt à l\'emploi'],
+    aliases: ['béton'],
     preferredUnits: ['t', 'kg', 'm3'],
     fallbackFactor: 150,
     fallbackUnit: 't',
     fallbackLabel: 'Béton (fallback local — ADEME Base Carbone)',
   },
   steel: {
-    aliases: ['acier', 'acier de construction', 'acier laminé'],
+    aliases: ['acier'],
     preferredUnits: ['t', 'kg'],
     fallbackFactor: 1850,
     fallbackUnit: 't',
     fallbackLabel: 'Acier (fallback local — ADEME Base Carbone)',
   },
   wood: {
-    aliases: ['bois', 'bois lamellé', 'bois massif', 'bois de structure'],
+    aliases: ['bois'],
     preferredUnits: ['t', 'kg', 'm3'],
     fallbackFactor: 460,
     fallbackUnit: 't',
     fallbackLabel: 'Bois (fallback local — ADEME Base Carbone)',
   },
   glass: {
-    aliases: ['verre', 'vitrage', 'verre plat'],
+    aliases: ['verre'],
     preferredUnits: ['t', 'kg', 'm2'],
     fallbackFactor: 850,
     fallbackUnit: 't',
     fallbackLabel: 'Verre (fallback local — ADEME Base Carbone)',
   },
   aluminum: {
-    aliases: ['aluminium', 'aluminium extrudé', 'aluminium laminé'],
+    aliases: ['aluminium'],
     preferredUnits: ['t', 'kg'],
     fallbackFactor: 8240,
     fallbackUnit: 't',
     fallbackLabel: 'Aluminium (fallback local — ADEME Base Carbone)',
   },
   brick: {
-    aliases: ['brique', 'brique de construction', 'brique creuse'],
+    aliases: ['brique'],
     preferredUnits: ['t', 'kg', 'm3'],
     fallbackFactor: 220,
     fallbackUnit: 't',
     fallbackLabel: 'Brique (fallback local — ADEME Base Carbone)',
-  },
-  insulation: {
-    aliases: ['isolant', 'isolation thermique', 'laine de verre', 'laine de roche'],
-    preferredUnits: ['t', 'kg', 'm3'],
-    fallbackFactor: 1860,
-    fallbackUnit: 't',
-    fallbackLabel: 'Isolant (fallback local — ADEME Base Carbone)',
-  },
-  other: {
-    aliases: [],  // no meaningful alias — always falls back
-    preferredUnits: ['kg', 't'],
-    fallbackFactor: 1.0,
-    fallbackUnit: 'kg',
-    fallbackLabel: 'Matériau générique (fallback local)',
   },
 };
 

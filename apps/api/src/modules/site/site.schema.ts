@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const materialSchema = z.object({
   materialType: z.enum([
-    'concrete', 'steel', 'wood', 'glass', 'aluminum', 'brick', 'insulation', 'other',
+    'concrete', 'steel', 'wood', 'glass', 'aluminum', 'brick',
   ]),
   quantity: z.number().positive({ message: 'Quantity must be a positive number.' }),
   quantityUnit: z.enum(['kg', 't', 'm3', 'm2']),

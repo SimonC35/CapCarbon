@@ -117,7 +117,7 @@ export async function downloadSiteReportPdf(siteId: string, siteName: string): P
   });
 
   if (!response.ok) {
-    throw new ApiError('REPORT_ERROR', `Failed to generate report: ${response.statusText}`);
+    throw new ApiError('REPORT_ERROR', `Erreur lors de la génération du rapport : ${response.statusText}`);
   }
 
   const blob = await response.blob();

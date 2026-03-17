@@ -29,7 +29,7 @@ export function useSites(): UseSitesState {
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof ApiError ? err.message : 'Failed to load sites.');
+          setError(err instanceof ApiError ? err.message : 'Erreur lors du chargement des sites.');
         }
       })
       .finally(() => {
