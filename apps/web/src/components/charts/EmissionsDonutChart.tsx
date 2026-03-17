@@ -5,7 +5,7 @@ interface Props {
   operationCo2Kg: number;
 }
 
-const COLORS = ['#ff6b4a', '#4af0ff']; // coral, sky
+const COLORS = ['#0070AD', '#A3D9F2']; // capgemini-blue, capgemini-light
 
 export function EmissionsDonutChart({ constructionCo2Kg, operationCo2Kg }: Props) {
   const total = constructionCo2Kg + operationCo2Kg;

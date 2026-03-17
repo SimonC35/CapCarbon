@@ -28,14 +28,14 @@ export function DashboardPage() {
             Welcome back, {user?.name ?? 'there'}
           </p>
         </div>
-        <Button variant="lime" onClick={() => navigate('/sites/new')}>
+        <Button variant="capgemini-vibrant" onClick={() => navigate('/sites/new')}>
           + New
         </Button>
       </div>
 
       {/* KPI grid */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="card-lime p-4 col-span-2">
+        <div className="card-capgemini p-4 col-span-2">
           <p className="font-body text-xs uppercase tracking-widest text-ink/60">
             Total CO₂ (all sites)
           </p>
@@ -49,25 +49,25 @@ export function DashboardPage() {
           label="Construction"
           value={hasSites ? formatCo2(kpi.constructionCo2Kg) : '—'}
           unit="kg CO₂e"
-          accent="border-l-coral"
+          accent="border-l-capgemini-blue"
         />
         <KpiCard
           label="Operations"
           value={hasSites ? formatCo2(kpi.operationCo2Kg) : '—'}
           unit="kg CO₂e"
-          accent="border-l-sky"
+          accent="border-l-capgemini-light"
         />
         <KpiCard
           label="Sites"
           value={kpi.totalSites.toString()}
           unit="total"
-          accent="border-l-lime"
+          accent="border-l-capgemini-vibrant"
         />
         <KpiCard
           label="Avg CO₂ / m²"
           value={kpi.avgCo2PerSqm !== null ? formatCo2(kpi.avgCo2PerSqm) : '—'}
           unit="kg/m²"
-          accent="border-l-violet"
+          accent="border-l-capgemini-blue"
         />
       </div>
 
@@ -91,7 +91,7 @@ export function DashboardPage() {
           title="No sites yet"
           description="Create your first site to see charts and KPIs."
           action={
-            <Button variant="lime" onClick={() => navigate('/sites/new')}>
+            <Button variant="capgemini-vibrant" onClick={() => navigate('/sites/new')}>
               Create a site
             </Button>
           }

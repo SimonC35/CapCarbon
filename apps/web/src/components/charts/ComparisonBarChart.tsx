@@ -55,19 +55,19 @@ export function ComparisonBarChart({ sites, highestEmitterId }: ComparisonBarCha
         <Legend
           wrapperStyle={{ fontSize: 11, fontFamily: 'var(--font-display, sans-serif)', fontWeight: 700 }}
         />
-        <Bar dataKey="Construction" stackId="a" fill="#1a1a1a" radius={0}>
+        <Bar dataKey="Construction" stackId="a" fill="#0070AD" radius={0}>
           {data.map((entry) => (
             <Cell
               key={entry.id}
-              fill={entry.id === highestEmitterId ? '#1a1a1a' : '#555555'}
+              fill={entry.id === highestEmitterId ? '#0070AD' : '#004B73'}
             />
           ))}
         </Bar>
-        <Bar dataKey="Exploitation" stackId="a" fill="#CCFF00" radius={0}>
+        <Bar dataKey="Exploitation" stackId="a" fill="#17ABDA" radius={0}>
           {data.map((entry) => (
             <Cell
               key={entry.id}
-              fill={entry.id === highestEmitterId ? '#CCFF00' : '#e6ff80'}
+              fill={entry.id === highestEmitterId ? '#17ABDA' : '#A3D9F2'}
             />
           ))}
         </Bar>

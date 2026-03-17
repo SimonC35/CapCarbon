@@ -14,7 +14,7 @@ export function SiteListPage() {
     <div className="flex flex-col gap-5 animate-slide-up">
       <div className="flex items-center justify-between">
         <h1 className="font-display font-bold text-3xl">My Sites</h1>
-        <Button variant="lime" onClick={() => navigate('/sites/new')}>
+        <Button variant="capgemini-vibrant" onClick={() => navigate('/sites/new')}>
           + New
         </Button>
       </div>
@@ -24,7 +24,7 @@ export function SiteListPage() {
           title="No sites yet"
           description="Create your first site to get a carbon footprint estimate."
           action={
-            <Button variant="lime" onClick={() => navigate('/sites/new')}>
+            <Button variant="capgemini-vibrant" onClick={() => navigate('/sites/new')}>
               Create a site
             </Button>
           }
@@ -52,7 +52,7 @@ export function SiteListPage() {
                         <span className="font-display font-bold text-base">
                           {formatCo2(co2)}
                         </span>
-                        <Badge color="lime">CO₂e</Badge>
+                        <Badge color="capgemini-vibrant">CO₂e</Badge>
                       </>
                     ) : (
                       <Badge color="ink">No data</Badge>

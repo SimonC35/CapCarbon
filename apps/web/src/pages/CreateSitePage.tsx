@@ -213,7 +213,7 @@ export function CreateSitePage() {
           <h2 className="font-display font-bold text-base">🧱 Materials</h2>
           <button
             onClick={addMaterial}
-            className="font-display font-bold text-xs bg-lime border-2 border-ink px-2 py-1 shadow-brutal-sm active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all"
+            className="font-display font-bold text-xs bg-capgemini-vibrant text-chalk border-2 border-ink px-2 py-1 shadow-brutal-vibrant active:shadow-none active:translate-x-0.5 active:translate-y-0.5 transition-all"
           >
             + Add
           </button>
@@ -228,7 +228,7 @@ export function CreateSitePage() {
                 {materials.length > 1 && (
                   <button
                     onClick={() => removeMaterial(index)}
-                    className="text-xs font-display font-bold text-coral hover:underline"
+                    className="text-xs font-display font-bold text-capgemini-blue hover:underline"
                   >
                     Remove
                   </button>
@@ -269,7 +269,7 @@ export function CreateSitePage() {
       {/* Submit */}
       <div className="sticky bottom-16 sm:bottom-0 pb-4">
         <Button
-          variant="lime"
+          variant="capgemini-vibrant"
           className="w-full text-base py-4 shadow-brutal-lg"
           isLoading={isSubmitting}
           onClick={() => void handleSubmit()}

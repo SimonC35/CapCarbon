@@ -63,10 +63,10 @@ export function HistoryLineChart({ history }: Props) {
           <Line
             type="monotone"
             dataKey="co2"
-            stroke="#0a0a0a"
+            stroke="#0070AD"
             strokeWidth={3}
-            dot={{ fill: '#c8f04a', stroke: '#0a0a0a', strokeWidth: 2, r: 5 }}
-            activeDot={{ fill: '#ff6b4a', stroke: '#0a0a0a', strokeWidth: 2, r: 6 }}
+            dot={{ fill: '#17ABDA', stroke: '#0a0a0a', strokeWidth: 2, r: 5 }}
+            activeDot={{ fill: '#0070AD', stroke: '#0a0a0a', strokeWidth: 2, r: 6 }}
           />
         </LineChart>
       </ResponsiveContainer>

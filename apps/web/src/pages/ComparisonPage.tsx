@@ -67,7 +67,7 @@ export function ComparisonPage() {
                   className={[
                     'w-full text-left p-3 border-3 transition-all rounded-none font-body',
                     isSelected
-                      ? 'border-ink bg-lime'
+                      ? 'border-capgemini-blue bg-capgemini-vibrant text-chalk'
                       : isDisabled
                       ? 'border-ink/20 bg-ink/5 opacity-50 cursor-not-allowed'
                       : !hasCalc
@@ -89,7 +89,7 @@ export function ComparisonPage() {
                         </span>
                       )}
                       {isSelected && (
-                        <span className="w-5 h-5 bg-ink text-lime text-center leading-5 font-bold text-xs">
+                        <span className="w-5 h-5 bg-ink text-chalk text-center leading-5 font-bold text-xs">
                           ✓
                         </span>
                       )}
@@ -106,7 +106,7 @@ export function ComparisonPage() {
           disabled={!canCompare}
           className={`mt-4 w-full py-3 font-display font-bold text-sm border-3 border-ink transition-all ${
             canCompare
-              ? 'bg-lime text-ink hover:bg-ink hover:text-lime'
+              ? 'bg-capgemini-vibrant text-chalk hover:bg-capgemini-blue hover:text-chalk'
               : 'bg-ink/10 text-ink/30 cursor-not-allowed'
           }`}
         >
@@ -187,7 +187,7 @@ function ComparisonSummaryBanner({
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div className="card-lime p-4 border-3 border-ink">
+      <div className="card-capgemini p-4 border-3 border-capgemini-blue">
         <p className="text-xs font-display font-bold text-ink/60 uppercase tracking-wide">
           Moyenne totale
         </p>

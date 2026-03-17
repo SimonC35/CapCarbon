@@ -12,7 +12,7 @@ export function AppShell() {
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
           <button
             onClick={() => navigate('/')}
-            className="font-display font-bold text-lg tracking-tight hover:text-lime transition-colors"
+            className="font-display font-bold text-lg tracking-tight hover:text-capgemini-vibrant transition-colors"
           >
             🌿 CarbonSite
           </button>
@@ -21,7 +21,7 @@ export function AppShell() {
               to="/"
               end
               className={({ isActive }) =>
-                isActive ? 'text-lime' : 'text-chalk/70 hover:text-chalk transition-colors'
+                isActive ? 'text-capgemini-vibrant' : 'text-chalk/70 hover:text-chalk transition-colors'
               }
             >
               Dashboard
@@ -29,7 +29,7 @@ export function AppShell() {
             <NavLink
               to="/sites"
               className={({ isActive }) =>
-                isActive ? 'text-lime' : 'text-chalk/70 hover:text-chalk transition-colors'
+                isActive ? 'text-capgemini-vibrant' : 'text-chalk/70 hover:text-chalk transition-colors'
               }
             >
               Sites
@@ -37,14 +37,14 @@ export function AppShell() {
             <NavLink
               to="/compare"
               className={({ isActive }) =>
-                isActive ? 'text-lime' : 'text-chalk/70 hover:text-chalk transition-colors'
+                isActive ? 'text-capgemini-vibrant' : 'text-chalk/70 hover:text-chalk transition-colors'
               }
             >
               Comparer
             </NavLink>
             <button
               onClick={() => navigate('/sites/new')}
-              className="btn-lime text-sm py-1.5 px-4"
+              className="btn-capgemini-vibrant text-sm py-1.5 px-4"
             >
               + New
             </button>
@@ -53,7 +53,7 @@ export function AppShell() {
                 <span className="text-chalk/60 text-xs font-body">{user.name}</span>
                 <button
                   onClick={logout}
-                  className="text-xs text-chalk/40 hover:text-coral transition-colors font-display"
+                  className="text-xs text-chalk/40 hover:text-capgemini-blue transition-colors font-display"
                 >
                   Sign out
                 </button>
@@ -75,7 +75,7 @@ export function AppShell() {
           end
           className={({ isActive }) =>
             `flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 transition-colors ${
-              isActive ? 'text-lime' : 'text-chalk/60'
+              isActive ? 'text-capgemini-vibrant' : 'text-chalk/60'
             }`
           }
         >
@@ -86,7 +86,7 @@ export function AppShell() {
           to="/sites"
           className={({ isActive }) =>
             `flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 transition-colors ${
-              isActive ? 'text-lime' : 'text-chalk/60'
+              isActive ? 'text-capgemini-vibrant' : 'text-chalk/60'
             }`
           }
         >
@@ -97,7 +97,7 @@ export function AppShell() {
           to="/sites/new"
           className={({ isActive }) =>
             `flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 transition-colors ${
-              isActive ? 'text-lime' : 'text-chalk/60'
+              isActive ? 'text-capgemini-vibrant' : 'text-chalk/60'
             }`
           }
         >
@@ -108,7 +108,7 @@ export function AppShell() {
           to="/compare"
           className={({ isActive }) =>
             `flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 transition-colors ${
-              isActive ? 'text-lime' : 'text-chalk/60'
+              isActive ? 'text-capgemini-vibrant' : 'text-chalk/60'
             }`
           }
         >
@@ -117,7 +117,7 @@ export function AppShell() {
         </NavLink>
         <button
           onClick={logout}
-          className="flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 text-chalk/60 hover:text-coral transition-colors"
+          className="flex-1 flex flex-col items-center py-3 text-xs font-display font-bold gap-0.5 text-chalk/60 hover:text-capgemini-blue transition-colors"
         >
           <span className="text-lg leading-none">⏻</span>
           Sign out

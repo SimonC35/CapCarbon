@@ -41,7 +41,7 @@ export function ImpactZonePage() {
       {data && (
         <div className="space-y-6 animate-fade-in">
           {/* Total */}
-          <div className="card-lime p-4 border-3 border-ink">
+          <div className="card-capgemini p-4 border-3 border-capgemini-blue">
             <p className="text-xs font-display font-bold text-ink/60 uppercase tracking-wide">
               Total site
             </p>

@@ -14,7 +14,7 @@ interface Props {
   sites: DashboardSiteItemDto[];
 }
 
-const BAR_COLOR = '#c8f04a'; // lime
+const BAR_COLOR = '#17ABDA'; // capgemini-vibrant
 
 export function SitesBarChart({ sites }: Props) {
   if (sites.length === 0) {
