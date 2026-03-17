@@ -24,7 +24,7 @@ const FONT = {
  * Layout:
  *   1. Header (site name, generation date, user)
  *   2. Site identity (area, employees, parking, energy)
- *   3. KPI summary (total CO₂, construction, operation, ratios)
+ *   3. KPI summary (total CO2, construction, operation, ratios)
  *   4. Materials table
  *   5. History table (last 10 calculations)
  *   6. Factor source note
@@ -36,7 +36,8 @@ export function generateSiteReportPdf(
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: 'A4',
-      margins: { top: 50, bottom: 50, left: 50, right: 50 },
+      margins: { top: 40, bottom: 40, left: 45, right: 45 },
+      bufferPages: true,
       info: {
         Title: `Rapport Carbone — ${data.site.name}`,
         Author: data.generatedBy,
@@ -53,7 +54,7 @@ export function generateSiteReportPdf(
     drawHeader(doc, data);
 
     // ── 2. Site identity ────────────────────────────────────────────────
-    doc.moveDown(1.5);
+    doc.moveDown(0.8);
     drawSection(doc, 'Identité du site');
     drawTwoColumnRows(doc, [
       ['Surface', `${data.site.areaSqm.toLocaleString('fr-FR')} m²`],
@@ -70,29 +71,25 @@ export function generateSiteReportPdf(
     }
 
     // ── 3. KPI summary ──────────────────────────────────────────────────
-    doc.moveDown(1.5);
+    doc.moveDown(0.8);
     drawSection(doc, 'Résultats carbone');
     drawKpiBlock(doc, data);
 
     // ── 4. Materials table ──────────────────────────────────────────────
     if (data.materials.length > 0) {
-      doc.moveDown(1.5);
+      doc.moveDown(0.8);
       drawSection(doc, 'Matériaux utilisés');
       drawMaterialsTable(doc, data);
     }
 
     // ── 5. History table ────────────────────────────────────────────────
     if (data.history.length > 0) {
-      doc.addPage();
+      doc.moveDown(0.8);
       drawSection(doc, 'Historique des calculs');
       drawHistoryTable(doc, data);
     }
 
-    // ── 6. Factor source note ────────────────────────────────────────────
-    doc.moveDown(2);
-    drawFactorNote(doc, data);
-
-    // ── Footer ───────────────────────────────────────────────────────────
+    // ── 6. Factor source note + footer (fixed at bottom of page) ─────────
     drawFooter(doc, data);
 
     doc.end();
@@ -102,30 +99,30 @@ export function generateSiteReportPdf(
 // ─── Section helpers ───────────────────────────────────────────────────────
 
 function drawHeader(doc: PDFKit.PDFDocument, data: SiteReportData): void {
+  const L = 45;
+  const W = 505;
   // Black background header bar
-  doc.rect(50, 50, 495, 56).fill(COLORS.black);
+  doc.rect(L, 40, W, 44).fill(COLORS.black);
 
-  doc.font(FONT.bold).fontSize(18).fillColor(COLORS.lime)
-    .text('RAPPORT CARBONE', 62, 60, { width: 300 });
+  doc.font(FONT.bold).fontSize(15).fillColor(COLORS.lime)
+    .text('RAPPORT CARBONE', L + 10, 48, { width: 280 });
 
-  doc.font(FONT.normal).fontSize(9).fillColor(COLORS.white)
-    .text(`Généré le ${formatDate(data.generatedAt)}`, 62, 82)
-    .text(`Par : ${data.generatedBy}`, 62, 93);
+  doc.font(FONT.normal).fontSize(8).fillColor(COLORS.white)
+    .text(`Généré le ${formatDate(data.generatedAt)}   |   Par : ${data.generatedBy}`, L + 10, 68, { width: W - 20 });
 
   // Site name below header
-  doc.moveDown(0.2);
-  doc.font(FONT.bold).fontSize(20).fillColor(COLORS.black)
-    .text(data.site.name, 50, 120, { width: 495 });
+  doc.font(FONT.bold).fontSize(16).fillColor(COLORS.black)
+    .text(data.site.name, L, 92, { width: W });
 
-  doc.moveTo(50, doc.y + 4).lineTo(545, doc.y + 4).stroke(COLORS.black);
+  doc.moveTo(L, doc.y + 2).lineTo(L + W, doc.y + 2).stroke(COLORS.black);
 }
 
 function drawSection(doc: PDFKit.PDFDocument, title: string): void {
   const y = doc.y;
-  doc.rect(50, y, 495, 22).fill(COLORS.black);
-  doc.font(FONT.bold).fontSize(11).fillColor(COLORS.white)
-    .text(title.toUpperCase(), 58, y + 6, { width: 480 });
-  doc.moveDown(0.8);
+  doc.rect(45, y, 505, 18).fill(COLORS.black);
+  doc.font(FONT.bold).fontSize(9).fillColor(COLORS.white)
+    .text(title.toUpperCase(), 53, y + 5, { width: 490 });
+  doc.moveDown(0.6);
 }
 
 function drawTwoColumnRows(
@@ -135,34 +132,34 @@ function drawTwoColumnRows(
   rows.forEach(([label, value], i) => {
     const y = doc.y;
     if (i % 2 === 0) {
-      doc.rect(50, y, 495, 18).fill(COLORS.rowAlt);
+      doc.rect(45, y, 505, 14).fill(COLORS.rowAlt);
     }
-    doc.font(FONT.bold).fontSize(9).fillColor(COLORS.muted)
-      .text(label, 58, y + 4, { width: 200, continued: false });
-    doc.font(FONT.normal).fontSize(9).fillColor(COLORS.black)
-      .text(value, 260, y + 4, { width: 280 });
-    doc.moveDown(0.5);
+    doc.font(FONT.bold).fontSize(8).fillColor(COLORS.muted)
+      .text(label, 53, y + 3, { width: 200, continued: false });
+    doc.font(FONT.normal).fontSize(8).fillColor(COLORS.black)
+      .text(value, 255, y + 3, { width: 290 });
+    doc.moveDown(0.35);
   });
 }
 
 function drawKpiBlock(doc: PDFKit.PDFDocument, data: SiteReportData): void {
   const { kpis } = data;
 
-  // Large total CO₂
-  doc.rect(50, doc.y, 495, 40).fill(COLORS.lime).stroke(COLORS.black);
+  // Large total CO2
+  doc.rect(45, doc.y, 505, 30).fill(COLORS.lime).stroke(COLORS.black);
   const boxY = doc.y;
-  doc.font(FONT.bold).fontSize(22).fillColor(COLORS.black)
+  doc.font(FONT.bold).fontSize(17).fillColor(COLORS.black)
     .text(
-      `${formatCo2(kpis.totalCo2Kg)} CO₂e total`,
-      58, boxY + 10, { width: 480 },
+      `${formatCo2(kpis.totalCo2Kg)} CO2e total`,
+      53, boxY + 8, { width: 490 },
     );
-  doc.moveDown(2.2);
+  doc.moveDown(1.6);
 
   drawTwoColumnRows(doc, [
-    ['Construction (matériaux)', `${formatCo2(kpis.constructionCo2Kg)} CO₂e`],
-    ['Exploitation (énergie + parking)', `${formatCo2(kpis.operationCo2Kg)} CO₂e`],
-    ['CO₂ par m²', kpis.co2PerSqm !== null ? `${kpis.co2PerSqm.toFixed(1)} kg CO₂e/m²` : '—'],
-    ['CO₂ par employé', kpis.co2PerEmployee !== null ? `${kpis.co2PerEmployee.toFixed(1)} kg CO₂e/employé` : '—'],
+    ['Construction (matériaux)', `${formatCo2(kpis.constructionCo2Kg)} CO2e`],
+    ['Exploitation (énergie + parking)', `${formatCo2(kpis.operationCo2Kg)} CO2e`],
+    ['CO2 par m²', kpis.co2PerSqm !== null ? `${kpis.co2PerSqm.toFixed(1)} kg CO2e/m²` : '—'],
+    ['CO2 par employé', kpis.co2PerEmployee !== null ? `${kpis.co2PerEmployee.toFixed(1)} kg CO2e/employé` : '—'],
     ['Version du calcul', kpis.calculationVersion],
     ['Date du calcul', formatDate(kpis.calculatedAt)],
   ]);
@@ -171,105 +168,108 @@ function drawKpiBlock(doc: PDFKit.PDFDocument, data: SiteReportData): void {
 function drawMaterialsTable(doc: PDFKit.PDFDocument, data: SiteReportData): void {
   type Col = { header: string; width: number };
   const cols: Col[] = [
-    { header: 'Matériau', width: 250 },
-    { header: 'Quantité', width: 120 },
-    { header: 'Unité', width: 120 },
+    { header: 'Matériau', width: 255 },
+    { header: 'Quantité', width: 125 },
+    { header: 'Unité', width: 125 },
   ];
-  const startX = 50;
+  const startX = 45;
   let y = doc.y;
 
   // Header row
-  doc.rect(startX, y, 495, 18).fill(COLORS.accent);
-  let x = startX + 8;
+  doc.rect(startX, y, 505, 15).fill(COLORS.accent);
+  let x = startX + 7;
   for (const col of cols) {
-    doc.font(FONT.bold).fontSize(9).fillColor(COLORS.white)
-      .text(col.header, x, y + 5, { width: col.width - 8 });
+    doc.font(FONT.bold).fontSize(8).fillColor(COLORS.white)
+      .text(col.header, x, y + 4, { width: col.width - 7 });
     x += col.width;
   }
-  y += 18;
+  y += 15;
 
   data.materials.forEach((m, i) => {
     const rowY = y;
-    if (i % 2 !== 0) doc.rect(startX, rowY, 495, 16).fill(COLORS.rowAlt);
-    let cx = startX + 8;
+    if (i % 2 !== 0) doc.rect(startX, rowY, 505, 13).fill(COLORS.rowAlt);
+    let cx = startX + 7;
     const cells = [m.materialType, m.quantity.toLocaleString('fr-FR'), m.quantityUnit];
     cols.forEach((col, j) => {
-      doc.font(FONT.normal).fontSize(9).fillColor(COLORS.black)
-        .text(cells[j] ?? '', cx, rowY + 4, { width: col.width - 8 });
+      doc.font(FONT.normal).fontSize(8).fillColor(COLORS.black)
+        .text(cells[j] ?? '', cx, rowY + 3, { width: col.width - 7 });
       cx += col.width;
     });
-    y += 16;
+    y += 13;
   });
 
   doc.y = y;
-  doc.moveDown(0.5);
+  doc.moveDown(0.3);
 }
 
 function drawHistoryTable(doc: PDFKit.PDFDocument, data: SiteReportData): void {
   type Col = { header: string; width: number };
   const cols: Col[] = [
-    { header: 'Date du calcul', width: 180 },
-    { header: 'Total CO₂e', width: 160 },
-    { header: 'Source facteurs', width: 150 },
+    { header: 'Date du calcul', width: 185 },
+    { header: 'Total CO2e', width: 160 },
+    { header: 'Source facteurs', width: 160 },
   ];
-  const startX = 50;
+  const startX = 45;
   let y = doc.y;
+  // Limit to last 5 entries to keep report on one page
+  const entries = data.history.slice(0, 5);
 
-  doc.rect(startX, y, 495, 18).fill(COLORS.accent);
-  let x = startX + 8;
+  doc.rect(startX, y, 505, 15).fill(COLORS.accent);
+  let x = startX + 7;
   for (const col of cols) {
-    doc.font(FONT.bold).fontSize(9).fillColor(COLORS.white)
-      .text(col.header, x, y + 5, { width: col.width - 8 });
+    doc.font(FONT.bold).fontSize(8).fillColor(COLORS.white)
+      .text(col.header, x, y + 4, { width: col.width - 7 });
     x += col.width;
   }
-  y += 18;
+  y += 15;
 
-  data.history.forEach((entry, i) => {
+  entries.forEach((entry, i) => {
     const rowY = y;
-    if (i % 2 !== 0) doc.rect(startX, rowY, 495, 16).fill(COLORS.rowAlt);
-    let cx = startX + 8;
+    if (i % 2 !== 0) doc.rect(startX, rowY, 505, 13).fill(COLORS.rowAlt);
+    let cx = startX + 7;
     const cells = [
       formatDate(entry.calculatedAt),
       formatCo2(entry.totalCo2Kg),
       formatFactorSource(entry.factorSource),
     ];
     cols.forEach((col, j) => {
-      doc.font(FONT.normal).fontSize(9).fillColor(COLORS.black)
-        .text(cells[j] ?? '', cx, rowY + 4, { width: col.width - 8 });
+      doc.font(FONT.normal).fontSize(8).fillColor(COLORS.black)
+        .text(cells[j] ?? '', cx, rowY + 3, { width: col.width - 7 });
       cx += col.width;
     });
-    y += 16;
+    y += 13;
   });
 
   doc.y = y;
-  doc.moveDown(0.5);
+  doc.moveDown(0.3);
 }
 
-function drawFactorNote(doc: PDFKit.PDFDocument, data: SiteReportData): void {
-  const source = data.kpis.factorSource;
-  const noteText =
-    source === 'base_carbone_api'
-      ? 'Les facteurs d\'émission utilisés pour ce calcul proviennent de la Base Carbone ADEME (données ouvertes, data.ademe.fr).'
-      : source === 'mixed'
-      ? 'Ce calcul utilise un mix de facteurs ADEME Base Carbone et de valeurs locales de référence (fallback).'
-      : 'Les facteurs d\'émission utilisés sont des valeurs de référence locales basées sur les données ADEME Base Carbone.';
-
-  doc.rect(50, doc.y, 495, 2).fill(COLORS.border);
-  doc.moveDown(0.5);
-  doc.font(FONT.bold).fontSize(8).fillColor(COLORS.muted)
-    .text('Note sur les facteurs d\'émission', 50);
-  doc.font(FONT.normal).fontSize(8).fillColor(COLORS.muted)
-    .text(noteText, 50, undefined, { width: 495 });
-}
 
 function drawFooter(doc: PDFKit.PDFDocument, data: SiteReportData): void {
   const pages = doc.bufferedPageRange();
   for (let i = 0; i < pages.count; i++) {
     doc.switchToPage(pages.start + i);
+
+    // Factor source note at fixed position
+    const source = data.kpis.factorSource;
+    const noteText =
+      source === 'base_carbone_api'
+        ? "Les facteurs d'émission utilisés proviennent de la Base Carbone ADEME (data.ademe.fr)."
+        : source === 'mixed'
+          ? "Ce calcul utilise un mix de facteurs ADEME Base Carbone et de valeurs locales de référence."
+          : "Les facteurs d'émission sont des valeurs de référence locales basées sur les données ADEME.";
+
+    doc.rect(45, 748, 505, 1).fill(COLORS.border);
+    doc.font(FONT.bold).fontSize(7).fillColor(COLORS.muted)
+      .text("Note sur les facteurs d'émission", 45, 752, { width: 505, lineBreak: false });
+    doc.font(FONT.normal).fontSize(7).fillColor(COLORS.muted)
+      .text(noteText, 45, 761, { width: 505, lineBreak: false });
+
+    // Page label
     doc.font(FONT.normal).fontSize(7).fillColor(COLORS.border)
       .text(
-        `CapCarbon — ${data.site.name} — Page ${i + 1}/${pages.count}`,
-        50, 790, { width: 495, align: 'center' },
+        `CapCarbon — ${data.site.name}`,
+        45, 775, { width: 505, align: 'center', lineBreak: false },
       );
   }
 }
@@ -277,9 +277,9 @@ function drawFooter(doc: PDFKit.PDFDocument, data: SiteReportData): void {
 // ─── Format helpers ────────────────────────────────────────────────────────
 
 function formatCo2(kg: number): string {
-  if (kg >= 1_000_000) return `${(kg / 1_000_000).toFixed(2)} Mt CO₂e`;
-  if (kg >= 1_000) return `${(kg / 1_000).toFixed(2)} t CO₂e`;
-  return `${kg.toFixed(1)} kg CO₂e`;
+  if (kg >= 1_000_000) return `${(kg / 1_000_000).toFixed(2)} Mt CO2e`;
+  if (kg >= 1_000) return `${(kg / 1_000).toFixed(2)} t CO2e`;
+  return `${kg.toFixed(1)} kg CO2e`;
 }
 
 function formatDate(iso: string): string {

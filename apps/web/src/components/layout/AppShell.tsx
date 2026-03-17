@@ -9,14 +9,14 @@ export function AppShell() {
     <div className="min-h-screen flex flex-col bg-chalk">
       {/* Top header */}
       <header className="sticky top-0 z-50 bg-ink text-chalk border-b-3 border-ink">
-        <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="w-full px-4 h-14 flex items-center justify-between">
           <button
             onClick={() => navigate('/')}
-            className="font-display font-bold text-lg tracking-tight hover:text-capgemini-vibrant transition-colors"
+            className="font-display font-bold text-lg tracking-tight hover:text-capgemini-vibrant transition-colors shrink-0"
           >
             🌿 CapCarbon
           </button>
-          <nav className="hidden sm:flex items-center gap-4 text-sm font-display font-bold">
+          <nav className="hidden sm:flex items-center gap-3 text-xs font-display font-bold">
             <NavLink
               to="/"
               end
@@ -44,7 +44,7 @@ export function AppShell() {
             </NavLink>
             <button
               onClick={() => navigate('/sites/new')}
-              className="btn-capgemini-vibrant text-sm py-1.5 px-4"
+              className="btn-capgemini-vibrant text-xs py-1.5 px-3"
             >
               + Nouveau
             </button>
