@@ -2,7 +2,7 @@ import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, SelectHTMLAt
 
 // ─── Button ───────────────────────────────────────────────────────────────────
 
-type ButtonVariant = 'primary' | 'secondary' | 'lime' | 'coral';
+type ButtonVariant = 'primary' | 'secondary' | 'lime' | 'coral' | 'capgemini' | 'capgemini-vibrant';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -15,6 +15,8 @@ const variantClass: Record<ButtonVariant, string> = {
   secondary: 'btn-secondary',
   lime: 'btn-lime',
   coral: 'btn-coral',
+  capgemini: 'btn-capgemini',
+  'capgemini-vibrant': 'btn-capgemini-vibrant',
 };
 
 export function Button({
@@ -112,17 +114,21 @@ export function Select({ label, options, error, id, ...props }: SelectProps) {
 interface CardProps {
   children: ReactNode;
   className?: string;
-  variant?: 'default' | 'lime';
+  variant?: 'default' | 'lime' | 'capgemini' | 'capgemini-vibrant';
 }
 
 export function Card({ children, className = '', variant = 'default' }: CardProps) {
-  const base = variant === 'lime' ? 'card-lime' : 'card';
+  const base =
+    variant === 'lime' ? 'card-lime' :
+    variant === 'capgemini' ? 'card-capgemini' :
+    variant === 'capgemini-vibrant' ? 'card-capgemini-vibrant' :
+    'card';
   return <div className={`${base} p-5 ${className}`}>{children}</div>;
 }
 
 // ─── Badge ────────────────────────────────────────────────────────────────────
 
-type BadgeColor = 'lime' | 'coral' | 'sky' | 'violet' | 'ink';
+type BadgeColor = 'lime' | 'coral' | 'sky' | 'violet' | 'ink' | 'capgemini' | 'capgemini-vibrant' | 'capgemini-light';
 
 interface BadgeProps {
   children: ReactNode;
@@ -135,6 +141,9 @@ const badgeColorClass: Record<BadgeColor, string> = {
   sky: 'bg-sky text-ink',
   violet: 'bg-violet text-chalk',
   ink: 'bg-ink text-chalk',
+  capgemini: 'bg-capgemini-blue text-chalk',
+  'capgemini-vibrant': 'bg-capgemini-vibrant text-chalk',
+  'capgemini-light': 'bg-capgemini-light text-ink',
 };
 
 export function Badge({ children, color = 'ink' }: BadgeProps) {
@@ -175,7 +184,7 @@ interface EmptyStateProps {
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
     <div className="card p-10 flex flex-col items-center text-center gap-4">
-      <div className="w-16 h-16 bg-lime border-2 border-ink flex items-center justify-center text-3xl shadow-brutal-sm">
+      <div className="w-16 h-16 bg-capgemini-vibrant border-2 border-ink flex items-center justify-center text-3xl shadow-brutal-vibrant">
         🌿
       </div>
       <div>
@@ -193,13 +202,16 @@ interface MetricCardProps {
   label: string;
   value: string;
   unit?: string;
-  accent?: 'lime' | 'coral' | 'sky' | 'default';
+  accent?: 'lime' | 'coral' | 'sky' | 'default' | 'capgemini' | 'capgemini-vibrant' | 'capgemini-light';
 }
 
 const accentClass: Record<NonNullable<MetricCardProps['accent']>, string> = {
   lime: 'border-l-4 border-l-lime',
   coral: 'border-l-4 border-l-coral',
   sky: 'border-l-4 border-l-sky',
+  capgemini: 'border-l-4 border-l-capgemini-blue',
+  'capgemini-vibrant': 'border-l-4 border-l-capgemini-vibrant',
+  'capgemini-light': 'border-l-4 border-l-capgemini-light',
   default: '',
 };
 

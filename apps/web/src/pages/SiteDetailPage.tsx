@@ -72,7 +72,7 @@ export function SiteDetailPage() {
               <p className="font-body text-sm text-ink/60 mt-1">{site.description}</p>
             )}
           </div>
-          <Badge color="lime">v{latestCalculation?.calculationVersion ?? '—'}</Badge>
+          <Badge color="capgemini-light">v{latestCalculation?.calculationVersion ?? '—'}</Badge>
         </div>
       </div>
 
@@ -168,14 +168,14 @@ export function SiteDetailPage() {
                       {entry.factorSource === 'base_carbone_api'
                         ? 'ADEME Base Carbone'
                         : entry.factorSource === 'mixed'
-                        ? 'ADEME + local'
-                        : 'Référence locale'}
+                          ? 'ADEME + local'
+                          : 'Référence locale'}
                     </p>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-display font-bold">{formatCo2(entry.totalCo2Kg)}</span>
-                  {i === 0 && <Badge color="lime">Dernier</Badge>}
+                  {i === 0 && <Badge color="capgemini-vibrant">Dernier</Badge>}
                 </div>
               </div>
             ))}
@@ -196,7 +196,7 @@ function ResultSection({
   return (
     <div className="flex flex-col gap-3">
       {/* Hero total */}
-      <div className="card-lime p-5">
+      <div className="card-capgemini p-5">
         <p className="font-body text-xs uppercase tracking-widest text-ink/60 mb-1">
           CO₂ total équivalent
         </p>
@@ -217,20 +217,20 @@ function ResultSection({
           label="Construction"
           value={formatCo2(calculation.constructionCo2Kg)}
           unit="kg CO₂e"
-          accent="coral"
+          accent="capgemini"
         />
         <MetricCard
           label="Exploitation"
           value={formatCo2(calculation.operationCo2Kg)}
           unit="kg CO₂e"
-          accent="sky"
+          accent="capgemini-light"
         />
         {calculation.co2PerSqm !== null && (
           <MetricCard
             label="Par m²"
             value={formatCo2(calculation.co2PerSqm)}
             unit="kg/m²"
-            accent="lime"
+            accent="capgemini-vibrant"
           />
         )}
         {calculation.co2PerEmployee !== null && (
@@ -238,7 +238,7 @@ function ResultSection({
             label="Par employé"
             value={formatCo2(calculation.co2PerEmployee)}
             unit="kg/pers."
-            accent="lime"
+            accent="capgemini-vibrant"
           />
         )}
       </div>
@@ -279,21 +279,21 @@ function BreakdownBar({
       <p className="font-display font-bold text-sm">Répartition</p>
       <div className="flex h-6 border-2 border-ink overflow-hidden">
         <div
-          className="bg-coral transition-all duration-500"
+          className="bg-capgemini-blue transition-all duration-500"
           style={{ width: `${constructionPct}%` }}
         />
         <div
-          className="bg-sky transition-all duration-500"
+          className="bg-capgemini-light transition-all duration-500"
           style={{ width: `${operationPct}%` }}
         />
       </div>
       <div className="flex gap-4 text-xs font-body">
         <span className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 bg-coral border border-ink" />
+          <span className="inline-block w-3 h-3 bg-capgemini-blue border border-ink" />
           Construction {constructionPct.toFixed(0)}%
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 bg-sky border border-ink" />
+          <span className="inline-block w-3 h-3 bg-capgemini-light border border-ink" />
           Exploitation {operationPct.toFixed(0)}%
         </span>
       </div>

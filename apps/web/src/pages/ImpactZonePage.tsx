@@ -33,7 +33,7 @@ export function ImpactZonePage() {
       )}
 
       {error && (
-        <div className="card p-4 border-3 border-ink bg-red-50 font-body text-sm text-ink">
+        <div className="card-coral p-4 font-body text-sm text-ink">
           {error}
         </div>
       )}
@@ -41,7 +41,7 @@ export function ImpactZonePage() {
       {data && (
         <div className="space-y-6 animate-fade-in">
           {/* Total */}
-          <div className="card-lime p-4 border-3 border-ink">
+          <div className="card-capgemini p-4 border-3 border-capgemini-blue">
             <p className="text-xs font-display font-bold text-ink/60 uppercase tracking-wide">
               Total site
             </p>
@@ -68,12 +68,12 @@ export function ImpactZonePage() {
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-body">
               {[
-                { label: 'Faible', color: 'bg-emerald-100 border-emerald-400', pct: '< 10%' },
-                { label: 'Modéré', color: 'bg-yellow-100 border-yellow-400', pct: '10–25%' },
-                { label: 'Élevé', color: 'bg-orange-100 border-orange-400', pct: '25–40%' },
-                { label: 'Critique', color: 'bg-red-100 border-red-500', pct: '> 40%' },
-              ].map(({ label, color, pct }) => (
-                <div key={label} className={`p-2 border-2 ${color}`}>
+                { label: 'Faible',   cls: 'card-impact-low',      pct: '< 10%' },
+                { label: 'Modéré',   cls: 'card-impact-medium',   pct: '10–25%' },
+                { label: 'Élevé',    cls: 'card-impact-high',     pct: '25–40%' },
+                { label: 'Critique', cls: 'card-impact-critical', pct: '> 40%' },
+              ].map(({ label, cls, pct }) => (
+                <div key={label} className={`${cls} p-2`}>
                   <p className="font-display font-bold text-ink">{label}</p>
                   <p className="text-ink/60">{pct} du total</p>
                 </div>

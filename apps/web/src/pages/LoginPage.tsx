@@ -36,7 +36,7 @@ export function LoginPage() {
       <div className="w-full max-w-sm flex flex-col gap-6">
         {/* Logo */}
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-lime border-3 border-ink shadow-brutal mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-capgemini-vibrant border-3 border-ink shadow-brutal-vibrant mb-4">
             <span className="text-3xl">🌿</span>
           </div>
           <h1 className="font-display font-bold text-3xl">CarbonSite</h1>
@@ -76,13 +76,13 @@ export function LoginPage() {
             autoComplete="current-password"
           />
 
-          <Button type="submit" variant="lime" isLoading={isLoading} className="w-full mt-1">
+          <Button type="submit" variant="capgemini-vibrant" isLoading={isLoading} className="w-full mt-1">
             Se connecter →
           </Button>
         </form>
 
         {/* Demo hint */}
-        <div className="card p-4 bg-lime/30 border-lime">
+        <div className="card p-4 bg-capgemini-sky border-capgemini-vibrant">
           <p className="font-display font-bold text-xs uppercase tracking-wide text-ink/60 mb-1">
             Identifiants démo
           </p>

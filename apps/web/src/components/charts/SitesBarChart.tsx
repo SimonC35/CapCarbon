@@ -9,12 +9,18 @@ import {
   Cell,
 } from 'recharts';
 import type { DashboardSiteItemDto } from '@carbonsite/types';
+import {
+  CHART_COLORS,
+  CHART_TOOLTIP_STYLE,
+  CHART_TICK_DISPLAY,
+  CHART_TICK_MONO,
+  CHART_AXIS_LINE,
+  CHART_GRID_STROKE,
+} from '../../lib/chart-tokens';
 
 interface Props {
   sites: DashboardSiteItemDto[];
 }
-
-const BAR_COLOR = '#c8f04a'; // lime
 
 export function SitesBarChart({ sites }: Props) {
   if (sites.length === 0) {
@@ -35,16 +41,16 @@ export function SitesBarChart({ sites }: Props) {
   return (
     <ResponsiveContainer width="100%" height={200}>
       <BarChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#0a0a0a22" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_STROKE} vertical={false} />
         <XAxis
           dataKey="name"
-          tick={{ fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 11, fill: '#0a0a0a' }}
-          axisLine={{ stroke: '#0a0a0a', strokeWidth: 2 }}
+          tick={CHART_TICK_DISPLAY}
+          axisLine={CHART_AXIS_LINE}
           tickLine={false}
         />
         <YAxis
           unit=" t"
-          tick={{ fontFamily: 'DM Mono', fontWeight: 700, fontSize: 10, fill: '#0a0a0a' }}
+          tick={CHART_TICK_MONO}
           axisLine={false}
           tickLine={false}
           width={46}
@@ -54,18 +60,11 @@ export function SitesBarChart({ sites }: Props) {
             const n = typeof value === 'number' ? value : 0;
             return [`${n} t CO₂e`, 'Total CO₂e'];
           }}
-          contentStyle={{
-            border: '2px solid #0a0a0a',
-            borderRadius: 0,
-            fontFamily: 'Space Grotesk',
-            fontWeight: 700,
-            fontSize: 12,
-            backgroundColor: '#f5f0e8',
-          }}
+          contentStyle={CHART_TOOLTIP_STYLE}
         />
-        <Bar dataKey="co2" strokeWidth={2} stroke="#0a0a0a" radius={0}>
+        <Bar dataKey="co2" strokeWidth={2} stroke={CHART_COLORS.ink} radius={0}>
           {data.map((_, index) => (
-            <Cell key={index} fill={BAR_COLOR} />
+            <Cell key={index} fill={CHART_COLORS.capgeminiVibrant} />
           ))}
         </Bar>
       </BarChart>

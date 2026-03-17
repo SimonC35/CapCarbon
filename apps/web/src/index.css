@@ -7,6 +7,23 @@
     box-sizing: border-box;
   }
 
+  :root {
+    /* Design token CSS variables — consumed by Recharts and other non-Tailwind contexts */
+    --color-ink:               #0a0a0a;
+    --color-chalk:             #f5f0e8;
+    --color-capgemini-blue:    #0070AD;
+    --color-capgemini-vibrant: #17ABDA;
+    --color-capgemini-dark:    #004B73;
+    --color-capgemini-light:   #A3D9F2;
+    --color-capgemini-sky:     #E6F5FC;
+    --color-coral:             #ff6b4a;
+    --color-lime:              #c8f04a;
+    --color-impact-low:        #10b981;
+    --color-impact-medium:     #eab308;
+    --color-impact-high:       #f97316;
+    --color-impact-critical:   #ef4444;
+  }
+
   body {
     @apply bg-chalk text-ink min-h-screen;
     /* Extend chalk background into the iOS status bar area */
@@ -26,6 +43,14 @@
 
   .card-lime {
     @apply bg-lime border-2 border-ink rounded-none shadow-brutal;
+  }
+
+  .card-capgemini {
+    @apply bg-capgemini-sky border-2 border-capgemini-blue rounded-none shadow-brutal-capgemini;
+  }
+
+  .card-capgemini-vibrant {
+    @apply bg-capgemini-vibrant border-2 border-ink rounded-none shadow-brutal-vibrant;
   }
 
   /* Primary CTA button */
@@ -53,10 +78,22 @@
            transition-all duration-100 cursor-pointer select-none;
   }
 
+  .btn-capgemini {
+    @apply bg-capgemini-blue text-chalk font-display font-bold px-6 py-3 border-2 border-ink
+           shadow-brutal-capgemini active:shadow-none active:translate-x-1 active:translate-y-1
+           transition-all duration-100 cursor-pointer select-none;
+  }
+
+  .btn-capgemini-vibrant {
+    @apply bg-capgemini-vibrant text-chalk font-display font-bold px-6 py-3 border-2 border-ink
+           shadow-brutal-vibrant active:shadow-none active:translate-x-1 active:translate-y-1
+           transition-all duration-100 cursor-pointer select-none;
+  }
+
   /* Form inputs */
   .input {
     @apply w-full bg-chalk border-2 border-ink px-4 py-3 font-body text-ink
-           placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-lime
+           placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-capgemini-vibrant
            focus:ring-offset-0 rounded-none;
   }
 
@@ -81,5 +118,32 @@
   .badge {
     @apply inline-block font-display font-bold text-xs px-2 py-0.5
            border-2 border-ink uppercase tracking-wide;
+  }
+
+  /* Error / coral state card */
+  .card-coral {
+    @apply bg-coral/10 border-2 border-coral rounded-none shadow-brutal-coral;
+  }
+
+  /* Impact intensity zone cards — traffic-light system */
+  .card-impact-low {
+    @apply bg-impact-low/10 border-2 border-impact-low/70 rounded-none shadow-brutal;
+  }
+
+  .card-impact-medium {
+    @apply bg-impact-medium/10 border-2 border-impact-medium/70 rounded-none shadow-brutal;
+  }
+
+  .card-impact-high {
+    @apply bg-impact-high/10 border-2 border-impact-high/70 rounded-none shadow-brutal;
+  }
+
+  .card-impact-critical {
+    @apply bg-impact-critical/10 border-2 border-impact-critical/70 rounded-none shadow-brutal;
+  }
+
+  /* Safe area bottom padding — used by sticky bottom nav */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }
