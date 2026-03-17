@@ -5,7 +5,7 @@
  * Assigns any existing Palier 1 sites (userId = null) to this user.
  *
  * Run: pnpm db:seed
- * Default credentials: demo@carbonsite.app / Demo1234!
+ * Default credentials: demo@capcarbon.app / Demo1234!
  */
 
 import { PrismaClient } from '@prisma/client';
@@ -14,7 +14,7 @@ import { hash } from 'bcryptjs';
 const prisma = new PrismaClient();
 
 const SEED_USER = {
-  email: 'demo@carbonsite.app',
+  email: 'demo@capcarbon.app',
   password: 'Demo1234!',
   name: 'Demo User',
 };

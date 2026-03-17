@@ -2,7 +2,7 @@
   "name": "@carbonsite/api",
   "version": "0.0.1",
   "private": true,
-  "description": "CarbonSite REST API",
+  "description": "CapCarbon REST API",
   "type": "module",
   "main": "./dist/server.js",
   "scripts": {

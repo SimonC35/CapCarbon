@@ -8,7 +8,7 @@ export function LoginPage() {
   const { isAuthenticated, login } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('demo@carbonsite.app');
+  const [email, setEmail] = useState('demo@capcarbon.app');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -39,7 +39,7 @@ export function LoginPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-capgemini-vibrant border-3 border-ink shadow-brutal-vibrant mb-4">
             <span className="text-3xl">🌿</span>
           </div>
-          <h1 className="font-display font-bold text-3xl">CarbonSite</h1>
+          <h1 className="font-display font-bold text-3xl">CapCarbon</h1>
           <p className="font-body text-sm text-ink/50 mt-1">
             Estimateur d'empreinte carbone
           </p>
@@ -86,7 +86,7 @@ export function LoginPage() {
           <p className="font-display font-bold text-xs uppercase tracking-wide text-ink/60 mb-1">
             Identifiants démo
           </p>
-          <p className="font-mono text-xs">demo@carbonsite.app</p>
+          <p className="font-mono text-xs">demo@capcarbon.app</p>
           <p className="font-mono text-xs">Demo1234!</p>
         </div>
       </div>

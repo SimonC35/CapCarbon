@@ -21,8 +21,8 @@ export default defineConfig(({ mode }) => {
         },
         manifest: {
           id: '/',
-          name: 'CarbonSite',
-          short_name: 'CarbonSite',
+          name: 'CapCarbon',
+          short_name: 'CapCarbon',
           description: 'Estimate the carbon footprint of any physical site',
           theme_color: '#0a0a0a',
           background_color: '#f5f0e8',

@@ -1,6 +1,6 @@
 import type { AuthUserDto } from '@carbonsite/types';
 
-const TOKEN_KEY = 'carbonsite_token';
+const TOKEN_KEY = 'capcarbon_token';
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);

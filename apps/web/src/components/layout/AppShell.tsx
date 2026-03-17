@@ -14,7 +14,7 @@ export function AppShell() {
             onClick={() => navigate('/')}
             className="font-display font-bold text-lg tracking-tight hover:text-capgemini-vibrant transition-colors"
           >
-            🌿 CarbonSite
+            🌿 CapCarbon
           </button>
           <nav className="hidden sm:flex items-center gap-4 text-sm font-display font-bold">
             <NavLink

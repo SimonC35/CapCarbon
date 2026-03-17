@@ -10,7 +10,7 @@ async function bootstrap(): Promise<void> {
   const app = createApp();
 
   const server = app.listen(env.port, () => {
-    console.info(`[server] CarbonSite API running on http://localhost:${env.port}`);
+    console.info(`[server] CapCarbon API running on http://localhost:${env.port}`);
     console.info(`[server] Environment: ${env.nodeEnv}`);
   });
 

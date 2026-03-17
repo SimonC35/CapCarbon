@@ -2,7 +2,7 @@
   "name": "@carbonsite/types",
   "version": "0.0.1",
   "private": true,
-  "description": "Shared TypeScript types and DTOs for CarbonSite",
+  "description": "Shared TypeScript types and DTOs for CapCarbon",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

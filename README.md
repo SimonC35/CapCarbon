@@ -1,4 +1,4 @@
-# CarbonSite — Palier 2
+# CapCarbon — Palier 2
 
 Estimate the carbon footprint of any physical site — construction materials, energy use, parking, and headcount — in one form.
 

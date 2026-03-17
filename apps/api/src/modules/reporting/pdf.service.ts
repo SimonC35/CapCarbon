@@ -40,7 +40,7 @@ export function generateSiteReportPdf(
       info: {
         Title: `Rapport Carbone — ${data.site.name}`,
         Author: data.generatedBy,
-        Creator: 'CarbonSite Palier 3',
+        Creator: 'CapCarbon Palier 3',
       },
     });
 
@@ -268,7 +268,7 @@ function drawFooter(doc: PDFKit.PDFDocument, data: SiteReportData): void {
     doc.switchToPage(pages.start + i);
     doc.font(FONT.normal).fontSize(7).fillColor(COLORS.border)
       .text(
-        `CarbonSite — ${data.site.name} — Page ${i + 1}/${pages.count}`,
+        `CapCarbon — ${data.site.name} — Page ${i + 1}/${pages.count}`,
         50, 790, { width: 495, align: 'center' },
       );
   }
