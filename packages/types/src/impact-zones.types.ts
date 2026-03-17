@@ -2,6 +2,11 @@
 
 export type ZoneIntensity = 'low' | 'medium' | 'high' | 'critical';
 
+export interface ContributorBreakdownDto {
+  name: string;
+  co2Kg: number;
+}
+
 export interface ImpactZoneDto {
   zoneId: string;
   label: string;
@@ -9,6 +14,7 @@ export interface ImpactZoneDto {
   percentageOfTotal: number;
   intensity: ZoneIntensity;
   contributors: string[];
+  contributorBreakdown: ContributorBreakdownDto[];
 }
 
 export interface ImpactZonesResponseDto {

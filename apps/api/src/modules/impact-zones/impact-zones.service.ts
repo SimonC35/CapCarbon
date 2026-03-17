@@ -68,11 +68,12 @@ export function computeImpactZones(
       def.materialTypes.includes(m.materialType),
     );
 
-    const co2Kg = zoneMaterials.reduce((sum, m) => {
+    const contributorBreakdown = zoneMaterials.map((m) => {
       const factor = MATERIAL_EMISSION_FACTORS[m.materialType]?.[m.quantityUnit];
-      return sum + (factor ? m.quantity * factor : 0);
-    }, 0);
+      return { name: m.materialType, co2Kg: round(factor ? m.quantity * factor : 0) };
+    });
 
+    const co2Kg = contributorBreakdown.reduce((sum, c) => sum + c.co2Kg, 0);
     const percentageOfTotal = totalCo2Kg > 0 ? (co2Kg / totalCo2Kg) * 100 : 0;
 
     return {
@@ -82,6 +83,7 @@ export function computeImpactZones(
       percentageOfTotal: round(percentageOfTotal),
       intensity: toIntensity(percentageOfTotal),
       contributors: zoneMaterials.map((m) => m.materialType),
+      contributorBreakdown,
     };
   });
 
@@ -96,6 +98,7 @@ export function computeImpactZones(
     percentageOfTotal: round(parkingPct),
     intensity: toIntensity(parkingPct),
     contributors: ['parking'],
+    contributorBreakdown: [{ name: 'parking', co2Kg: round(parkingCo2Kg) }],
   };
 
   // ── Energy zone ─────────────────────────────────────────────────────────
@@ -112,6 +115,7 @@ export function computeImpactZones(
     percentageOfTotal: round(energyPct),
     intensity: toIntensity(energyPct),
     contributors: [site.energyUnit],
+    contributorBreakdown: [{ name: site.energyUnit, co2Kg: round(clampedEnergyCo2Kg) }],
   };
 
   const zones = [...materialZones, energyZone, parkingZone].sort(

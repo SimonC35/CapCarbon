@@ -44,6 +44,7 @@ export type {
 
 export type {
   ZoneIntensity,
+  ContributorBreakdownDto,
   ImpactZoneDto,
   ImpactZonesResponseDto,
 } from './impact-zones.types.js';
