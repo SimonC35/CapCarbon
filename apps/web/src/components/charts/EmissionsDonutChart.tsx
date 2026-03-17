@@ -1,11 +1,20 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import {
+  CHART_COLORS,
+  CHART_TOOLTIP_STYLE,
+} from '../../lib/chart-tokens';
 
 interface Props {
   constructionCo2Kg: number;
   operationCo2Kg: number;
 }
 
-const COLORS = ['#0070AD', '#A3D9F2']; // capgemini-blue, capgemini-light
+const DONUT_COLORS = [CHART_COLORS.capgeminiBlue, CHART_COLORS.capgeminiLight];
+const LEGEND_STYLE = {
+  fontFamily: 'var(--font-display, "Space Grotesk", sans-serif)',
+  fontWeight: 700,
+  fontSize: 12,
+};
 
 export function EmissionsDonutChart({ constructionCo2Kg, operationCo2Kg }: Props) {
   const total = constructionCo2Kg + operationCo2Kg;
@@ -34,10 +43,10 @@ export function EmissionsDonutChart({ constructionCo2Kg, operationCo2Kg }: Props
           paddingAngle={3}
           dataKey="value"
           strokeWidth={2}
-          stroke="#0a0a0a"
+          stroke={CHART_COLORS.ink}
         >
           {data.map((_, index) => (
-            <Cell key={index} fill={COLORS[index % COLORS.length] ?? '#0a0a0a'} />
+            <Cell key={index} fill={DONUT_COLORS[index % DONUT_COLORS.length] ?? CHART_COLORS.ink} />
           ))}
         </Pie>
         <Tooltip
@@ -45,22 +54,13 @@ export function EmissionsDonutChart({ constructionCo2Kg, operationCo2Kg }: Props
             const n = typeof value === 'number' ? value : 0;
             return [`${(n / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} t CO₂e`, ''];
           }}
-          contentStyle={{
-            border: '2px solid #0a0a0a',
-            borderRadius: 0,
-            fontFamily: 'Space Grotesk',
-            fontWeight: 700,
-            fontSize: 12,
-            backgroundColor: '#f5f0e8',
-          }}
+          contentStyle={CHART_TOOLTIP_STYLE}
         />
         <Legend
           iconType="square"
           iconSize={12}
           formatter={(value) => (
-            <span style={{ fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 12 }}>
-              {value}
-            </span>
+            <span style={LEGEND_STYLE}>{value}</span>
           )}
         />
       </PieChart>

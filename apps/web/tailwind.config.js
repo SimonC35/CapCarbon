@@ -26,6 +26,13 @@ export default {
           mid: '#17ABDA',       // Vibrant blue for medium carbon
           high: '#0070AD',      // Capgemini blue for high carbon
         },
+        // Impact intensity traffic-light system
+        impact: {
+          low:      '#10b981',  // Emerald — faible
+          medium:   '#eab308',  // Amber  — modéré
+          high:     '#f97316',  // Orange — élevé
+          critical: '#ef4444',  // Red    — critique
+        },
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],

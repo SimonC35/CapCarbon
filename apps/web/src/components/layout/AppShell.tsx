@@ -69,7 +69,7 @@ export function AppShell() {
       </main>
 
       {/* Mobile bottom nav */}
-      <nav className="sm:hidden sticky bottom-0 bg-ink border-t-3 border-ink flex" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <nav className="sm:hidden sticky bottom-0 bg-ink border-t-3 border-ink flex safe-area-bottom">
         <NavLink
           to="/"
           end

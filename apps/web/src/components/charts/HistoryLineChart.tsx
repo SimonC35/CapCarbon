@@ -8,6 +8,14 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import type { CalculationResultDto } from '@carbonsite/types';
+import {
+  CHART_COLORS,
+  CHART_TOOLTIP_STYLE,
+  CHART_TICK_DISPLAY,
+  CHART_TICK_MONO,
+  CHART_AXIS_LINE,
+  CHART_GRID_STROKE,
+} from '../../lib/chart-tokens';
 
 interface Props {
   history: CalculationResultDto[];
@@ -32,41 +40,34 @@ export function HistoryLineChart({ history }: Props) {
       <p className="font-display font-bold text-sm">Évolution CO₂</p>
       <ResponsiveContainer width="100%" height={160}>
         <LineChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#0a0a0a22" />
+          <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_STROKE} />
           <XAxis
             dataKey="date"
-            tick={{ fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 10, fill: '#0a0a0a' }}
-            axisLine={{ stroke: '#0a0a0a', strokeWidth: 2 }}
+            tick={CHART_TICK_DISPLAY}
+            axisLine={CHART_AXIS_LINE}
             tickLine={false}
           />
           <YAxis
             unit="t"
-            tick={{ fontFamily: 'DM Mono', fontWeight: 700, fontSize: 10, fill: '#0a0a0a' }}
+            tick={CHART_TICK_MONO}
             axisLine={false}
             tickLine={false}
             width={40}
           />
           <Tooltip
             formatter={(value) => {
-            const n = typeof value === 'number' ? value : 0;
-            return [`${n} t CO₂e`, 'Total CO₂e'];
-          }}
-            contentStyle={{
-              border: '2px solid #0a0a0a',
-              borderRadius: 0,
-              fontFamily: 'Space Grotesk',
-              fontWeight: 700,
-              fontSize: 12,
-              backgroundColor: '#f5f0e8',
+              const n = typeof value === 'number' ? value : 0;
+              return [`${n} t CO₂e`, 'Total CO₂e'];
             }}
+            contentStyle={CHART_TOOLTIP_STYLE}
           />
           <Line
             type="monotone"
             dataKey="co2"
-            stroke="#0070AD"
+            stroke={CHART_COLORS.capgeminiBlue}
             strokeWidth={3}
-            dot={{ fill: '#17ABDA', stroke: '#0a0a0a', strokeWidth: 2, r: 5 }}
-            activeDot={{ fill: '#0070AD', stroke: '#0a0a0a', strokeWidth: 2, r: 6 }}
+            dot={{ fill: CHART_COLORS.capgeminiVibrant, stroke: CHART_COLORS.ink, strokeWidth: 2, r: 5 }}
+            activeDot={{ fill: CHART_COLORS.capgeminiBlue, stroke: CHART_COLORS.ink, strokeWidth: 2, r: 6 }}
           />
         </LineChart>
       </ResponsiveContainer>

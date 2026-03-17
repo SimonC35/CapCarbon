@@ -116,7 +116,7 @@ export function ComparisonPage() {
 
       {/* Error */}
       {error && (
-        <div className="card-coral p-4 font-body text-sm text-ink border-3 border-coral">
+        <div className="card-coral p-4 font-body text-sm text-ink">
           {error}
         </div>
       )}
@@ -198,7 +198,7 @@ function ComparisonSummaryBanner({
       </div>
 
       {highest && (
-        <div className="card p-4 border-3 border-ink bg-red-50">
+        <div className="card-coral p-4 border-3 border-coral">
           <p className="text-xs font-display font-bold text-ink/60 uppercase tracking-wide">
             Plus émetteur
           </p>
@@ -210,7 +210,7 @@ function ComparisonSummaryBanner({
       )}
 
       {best && (
-        <div className="card p-4 border-3 border-ink bg-emerald-50">
+        <div className="card-capgemini p-4 border-3 border-capgemini-vibrant">
           <p className="text-xs font-display font-bold text-ink/60 uppercase tracking-wide">
             Meilleur ratio/m²
           </p>
@@ -250,7 +250,7 @@ function ComparisonTable({
               key={site.id}
               className={[
                 i % 2 === 0 ? 'bg-white' : 'bg-chalk/60',
-                site.id === highestEmitterId ? 'border-l-4 border-red-400' : '',
+                site.id === highestEmitterId ? 'border-l-4 border-coral' : '',
               ].join(' ')}
             >
               <td className="py-2 px-3 font-display font-bold text-ink truncate max-w-[120px]">
@@ -296,7 +296,7 @@ function SiteComparisonCard({
   return (
     <div
       className={`card p-4 border-3 ${
-        isHighest ? 'border-red-400 bg-red-50' : isBestNormalized ? 'border-emerald-400 bg-emerald-50' : 'border-ink'
+        isHighest ? 'card-coral border-coral' : isBestNormalized ? 'card-capgemini border-capgemini-vibrant' : 'border-ink'
       }`}
     >
       <div className="flex items-start justify-between mb-3">
@@ -306,12 +306,12 @@ function SiteComparisonCard({
         </div>
         <div className="flex flex-col items-end gap-1">
           {isHighest && (
-            <span className="text-xs font-display font-bold bg-red-500 text-white px-2 py-0.5">
+            <span className="text-xs font-display font-bold bg-coral text-chalk px-2 py-0.5">
               ▲ Plus émetteur
             </span>
           )}
           {isBestNormalized && (
-            <span className="text-xs font-display font-bold bg-emerald-500 text-white px-2 py-0.5">
+            <span className="text-xs font-display font-bold bg-capgemini-vibrant text-chalk px-2 py-0.5">
               ★ Meilleur/m²
             </span>
           )}
@@ -325,7 +325,7 @@ function SiteComparisonCard({
         </div>
         <div>
           <p className="text-xs font-display font-bold text-ink/50 uppercase">vs moyenne</p>
-          <p className={`font-display font-bold ${deltaVsAvg > 0 ? 'text-red-500' : 'text-emerald-600'}`}>
+          <p className={`font-display font-bold ${deltaVsAvg > 0 ? 'text-coral' : 'text-capgemini-blue'}`}>
             {deltaSign}{formatCo2(Math.abs(deltaVsAvg))}
           </p>
         </div>
@@ -353,14 +353,14 @@ function SiteComparisonCard({
 function FactorSourceBadge({ source }: { source: string | null }) {
   if (source === 'base_carbone_api') {
     return (
-      <span className="inline-block text-xs font-display font-bold bg-emerald-100 border-2 border-emerald-400 text-emerald-700 px-2 py-0.5">
+      <span className="inline-block text-xs font-display font-bold bg-capgemini-sky border-2 border-capgemini-vibrant text-capgemini-dark px-2 py-0.5">
         ADEME Base Carbone
       </span>
     );
   }
   if (source === 'mixed') {
     return (
-      <span className="inline-block text-xs font-display font-bold bg-yellow-100 border-2 border-yellow-400 text-yellow-700 px-2 py-0.5">
+      <span className="inline-block text-xs font-display font-bold bg-lime/30 border-2 border-ink/40 text-ink/70 px-2 py-0.5">
         ADEME + local
       </span>
     );
