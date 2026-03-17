@@ -20,7 +20,7 @@ export function SitesBarChart({ sites }: Props) {
   if (sites.length === 0) {
     return (
       <div className="flex items-center justify-center h-40 text-ink/40 font-display text-sm">
-        No data yet
+        Aucune donnée
       </div>
     );
   }
@@ -52,7 +52,7 @@ export function SitesBarChart({ sites }: Props) {
         <Tooltip
           formatter={(value) => {
             const n = typeof value === 'number' ? value : 0;
-            return [`${n} t CO₂e`, 'Total CO₂'];
+            return [`${n} t CO₂e`, 'Total CO₂e'];
           }}
           contentStyle={{
             border: '2px solid #0a0a0a',

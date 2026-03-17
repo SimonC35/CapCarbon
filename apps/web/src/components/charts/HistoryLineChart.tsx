@@ -29,7 +29,7 @@ export function HistoryLineChart({ history }: Props) {
 
   return (
     <div className="card p-4 flex flex-col gap-3">
-      <p className="font-display font-bold text-sm">CO₂ trend</p>
+      <p className="font-display font-bold text-sm">Évolution CO₂</p>
       <ResponsiveContainer width="100%" height={160}>
         <LineChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#0a0a0a22" />
@@ -49,7 +49,7 @@ export function HistoryLineChart({ history }: Props) {
           <Tooltip
             formatter={(value) => {
             const n = typeof value === 'number' ? value : 0;
-            return [`${n} t CO₂e`, 'Total CO₂'];
+            return [`${n} t CO₂e`, 'Total CO₂e'];
           }}
             contentStyle={{
               border: '2px solid #0a0a0a',

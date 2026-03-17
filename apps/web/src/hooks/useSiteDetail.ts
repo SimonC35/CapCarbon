@@ -37,7 +37,7 @@ export function useSiteDetail(id: string): UseSiteDetailState {
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof ApiError ? err.message : 'Failed to load site.');
+          setError(err instanceof ApiError ? err.message : 'Erreur lors du chargement du site.');
         }
       })
       .finally(() => {

@@ -12,14 +12,14 @@ export function EmissionsDonutChart({ constructionCo2Kg, operationCo2Kg }: Props
   if (total === 0) {
     return (
       <div className="flex items-center justify-center h-40 text-ink/40 font-display text-sm">
-        No data
+        Aucune donnée
       </div>
     );
   }
 
   const data = [
     { name: 'Construction', value: constructionCo2Kg },
-    { name: 'Operations', value: operationCo2Kg },
+    { name: 'Exploitation', value: operationCo2Kg },
   ];
 
   return (

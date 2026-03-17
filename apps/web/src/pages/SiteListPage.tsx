@@ -7,25 +7,25 @@ export function SiteListPage() {
   const navigate = useNavigate();
   const { sites, isLoading, error } = useSites();
 
-  if (isLoading) return <Spinner label="Loading sites…" />;
+  if (isLoading) return <Spinner label="Chargement des sites…" />;
   if (error) return <ErrorMessage message={error} />;
 
   return (
     <div className="flex flex-col gap-5 animate-slide-up">
       <div className="flex items-center justify-between">
-        <h1 className="font-display font-bold text-3xl">My Sites</h1>
+        <h1 className="font-display font-bold text-3xl">Mes sites</h1>
         <Button variant="capgemini-vibrant" onClick={() => navigate('/sites/new')}>
-          + New
+          + Nouveau
         </Button>
       </div>
 
       {sites.length === 0 ? (
         <EmptyState
-          title="No sites yet"
-          description="Create your first site to get a carbon footprint estimate."
+          title="Aucun site"
+          description="Créez votre premier site pour estimer son empreinte carbone."
           action={
             <Button variant="capgemini-vibrant" onClick={() => navigate('/sites/new')}>
-              Create a site
+              Créer un site
             </Button>
           }
         />
@@ -43,7 +43,7 @@ export function SiteListPage() {
                   <div className="flex flex-col gap-1 min-w-0">
                     <h2 className="font-display font-bold text-base truncate">{site.name}</h2>
                     <p className="font-body text-xs text-ink/50">
-                      {site.areaSqm.toLocaleString()} m² · {site.employeeCount} employees
+                      {site.areaSqm.toLocaleString()} m² · {site.employeeCount} employés
                     </p>
                   </div>
                   <div className="flex flex-col items-end gap-1 shrink-0">
@@ -55,7 +55,7 @@ export function SiteListPage() {
                         <Badge color="capgemini-vibrant">CO₂e</Badge>
                       </>
                     ) : (
-                      <Badge color="ink">No data</Badge>
+                      <Badge color="ink">Aucune donnée</Badge>
                     )}
                   </div>
                 </div>

@@ -1,8 +1,9 @@
 import type { MaterialType, EnergyUnit } from '@carbonsite/types';
-import { searchLines } from './base-carbone.client.js';
-import { selectBestCandidate } from './base-carbone.mapper.js';
+import { getLineById, searchLines } from './base-carbone.client.js';
+import { lineToResolvedFactor, selectBestCandidate } from './base-carbone.mapper.js';
 import { baseCarboneCache } from './base-carbone.cache.js';
 import {
+  MATERIAL_IDS,
   MATERIAL_CATEGORY_DEFINITIONS,
   ENERGY_CATEGORY_DEFINITIONS,
 } from './base-carbone.constants.js';
@@ -11,15 +12,12 @@ import type { ResolvedFactor, FactorSnapshot } from './base-carbone.types.js';
 /**
  * Public service for resolving emission factors.
  *
- * Usage pattern from calculation.service.ts:
- *   const factor = await resolveFactorForMaterial('concrete');
- *   // always returns a ResolvedFactor — never throws for missing data
+ * Resolution order for materials:
+ *   1. Cache hit → return cached factor
+ *   2. Direct ID lookup (MATERIAL_IDS) → fast, deterministic
+ *   3. Local fallback
  *
- * Graceful degradation guarantee:
- *   - cache hit  → return cached factor
- *   - API ok     → resolve, score, cache, return
- *   - API error  → log warning, return local fallback
- *   - no match   → return local fallback
+ * Graceful degradation guarantee: always returns a ResolvedFactor, never throws.
  */
 
 export async function resolveFactorForMaterial(materialType: MaterialType): Promise<ResolvedFactor> {
@@ -28,30 +26,33 @@ export async function resolveFactorForMaterial(materialType: MaterialType): Prom
   if (cached) return cached;
 
   const definition = MATERIAL_CATEGORY_DEFINITIONS[materialType];
+  const ademeId = MATERIAL_IDS[materialType];
 
-  // 'other' has no meaningful aliases — skip API call entirely
-  if (definition.aliases.length === 0) {
-    return buildLocalFallback(definition);
+  // No definition means unsupported type (insulation, other) — return minimal fallback
+  if (!definition) {
+    return { valueKgCo2ePerUnit: 1, unit: 'kg', label: materialType, source: 'local_fallback' };
   }
 
-  // Try each alias until we find a match (stop at first hit)
-  for (const alias of definition.aliases) {
+  // Direct lookup by ADEME line ID
+  if (ademeId !== undefined) {
+    console.log(`[BaseCarboneService] → appel API ADEME pour "${materialType}" (id ${ademeId})`);
     try {
-      const response = await searchLines({ q: alias, size: 20 });
-      const resolved = selectBestCandidate(response.results, definition);
+      const line = await getLineById(ademeId);
+      const resolved = lineToResolvedFactor(line, definition);
       if (resolved) {
+        console.log(`[BaseCarboneService] ✓ "${materialType}" résolu via API : ${resolved.valueKgCo2ePerUnit} ${resolved.unit} (${resolved.label})`);
         baseCarboneCache.set(cacheKey, resolved);
         return resolved;
       }
+      console.warn(`[BaseCarboneService] ✗ "${materialType}" : ligne trouvée mais valeur inutilisable`);
     } catch (err) {
-      // Log and continue to next alias / eventual fallback
-      console.warn(`[BaseCarboneService] API error for alias "${alias}":`, err);
+      console.warn(`[BaseCarboneService] ✗ API error pour "${materialType}" (id ${ademeId}) :`, err);
     }
   }
 
-  // All aliases exhausted or failed — use local fallback
+  // Fallback to local factor
+  console.warn(`[BaseCarboneService] ⚠ "${materialType}" : fallback local utilisé`);
   const fallback = buildLocalFallback(definition);
-  // Cache the fallback too (shorter TTL is not implemented for simplicity)
   baseCarboneCache.set(cacheKey, fallback);
   return fallback;
 }
@@ -90,6 +91,7 @@ export async function resolveAllFactorsForSite(
   materialTypes: MaterialType[],
   energyUnit: EnergyUnit,
 ): Promise<{ snapshot: FactorSnapshot; overallSource: 'base_carbone_api' | 'local_fallback' | 'mixed' }> {
+  console.log(`[BaseCarboneService] resolveAllFactorsForSite — matériaux: [${materialTypes.join(', ')}], énergie: ${energyUnit}`);
   const entries = await Promise.all([
     ...materialTypes.map(async (mt) => {
       const factor = await resolveFactorForMaterial(mt);
@@ -111,6 +113,7 @@ export async function resolveAllFactorsForSite(
     overallSource = 'mixed';
   }
 
+  console.log(`[BaseCarboneService] source globale : ${overallSource}`);
   return { snapshot, overallSource };
 }
 
